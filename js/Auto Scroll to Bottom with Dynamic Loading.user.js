@@ -1,172 +1,188 @@
 // ==UserScript==
-// @name         Auto Scroll to Bottom with Dynamic Loading
-// @name:zh-CN   自动滚动到底部（支持动态加载）
-// @name:en      Auto Scroll to Bottom with Dynamic Loading
-// @name:es      Desplazamiento Automático al Final con Carga Dinámica
+// @name         Auto Scroll with Dynamic Loading
+// @name:zh-CN   自动滚动与动态加载
+// @name:en      Auto Scroll with Dynamic Loading
+// @name:es      Desplazamiento Automático con Carga Dinámica
 // @name:ja      自動スクロール（動的読み込み対応）
 // @namespace    https://github.com/strangeZombies/PractiseCode
-// @version      1.5
-// @description  Automatically scroll to the bottom of the page, continue scrolling to trigger dynamic content loading, and stop after a configurable timeout if no new content is loaded. Supports multiple languages for better usability and searchability.
-// @description:zh-CN  自动滚动到页面底部，持续滚动以触发动态内容加载，若无新内容则在可配置的超时时间后停止。支持多语言，提升使用和检索便捷性。
-// @description:en     Automatically scroll to the bottom of the page, continue scrolling to trigger dynamic content loading, and stop after a configurable timeout if no new content is loaded. Supports multiple languages for better usability and searchability.
-// @description:es     Desplaza automáticamente hasta el final de la página, continúa desplazándose para activar la carga de contenido dinámico y se detiene tras un tiempo configurable si no se carga nuevo contenido. Soporta múltiples idiomas para mejor usabilidad y búsqueda.
-// @description:ja     ページの最下部まで自動でスクロールし、動的コンテンツの読み込みをトリガーするためにスクロールを継続し、新しいコンテンツが読み込まれない場合は設定可能なタイムアウト後に停止します。多言語対応で使いやすさと検索性を向上。
+// @version      1.6
+// @description  Automatically scrolls up or down with customizable settings for speed, interval, and behavior (smooth, auto, instant, linear). Supports dynamic content loading with configurable timeout at page boundaries, panel positioning (top-left, top-right, bottom-left, bottom-right), and hide/show panel with saved state. Multilingual UI (English, Chinese, Spanish, Japanese) for enhanced usability and SEO. Ideal for web scraping, content browsing, and automation. / 自动向上或向下滚动，支持动态内容加载，带可配置的页面边界超时。可自定义滚动速度、间隔和行为（平滑、自动、立即、线性），面板位置（左上、右上、左下、右下），以及隐藏/显示功能（状态持久保存）。支持多语言界面（英文、中文、西班牙语、日语），提升使用体验和SEO。适合网页抓取、内容浏览和自动化。
+// @description:zh-CN  自动向上或向下滚动，支持动态内容加载，带可配置的页面边界超时。可自定义滚动速度、间隔和行为（平滑、自动、立即、线性），面板位置（左上、右上、左下、右下），以及隐藏/显示功能（状态持久保存）。支持多语言界面（英文、中文、西班牙语、日语），提升使用体验和SEO。适合网页抓取、内容浏览和自动化。
+// @description:en     Automatically scrolls up or down with customizable settings for speed, interval, and behavior (smooth, auto, instant, linear). Supports dynamic content loading with configurable timeout at page boundaries, panel positioning (top-left, top-right, bottom-left, bottom-right), and hide/show panel with saved state. Multilingual UI (English, Chinese, Spanish, Japanese) for enhanced usability and SEO. Ideal for web scraping, content browsing, and automation.
+// @description:es     Desplaza automáticamente hacia arriba o abajo con configuraciones personalizables para velocidad, intervalo y comportamiento (suave, automático, instantáneo, lineal). Soporta carga de contenido dinámico con tiempo de espera configurable en los límites de la página, posicionamiento del panel (arriba-izquierda, arriba-derecha, abajo-izquierda, abajo-derecha) y función de ocultar/mostrar panel con estado guardado. Interfaz multilingüe (inglés, chino, español, japonés) para mejor usabilidad y SEO. Ideal para web scraping, navegación de contenido y automatización.
+// @description:ja     上下に自動スクロールし、動的コンテンツ読み込みをサポート。ページ境界でのタイムアウト設定、スクロール速度、間隔、動作（スムーズ、自動、即時、リニア）のカスタマイズが可能。パネル位置（左上、右上、左下、右下）、パネルの表示/非表示機能（状態保存付き）を提供。多言語UI（英語、中国語、スペイン語、日本語）で使いやすさとSEOを向上。ウェブスクレイピング、コンテンツ閲覧、自動化に最適。
 // @author       strangezombies
 // @match        *://*/*
 // @grant        GM_setValue
 // @grant        GM_getValue
 // @grant        GM_addStyle
-// @keyword      auto scroll, infinite scroll, dynamic loading, 自动滚动, 无限滚动, 动态加载, desplazamiento automático, carga dinámica, 自動スクロール, 動的読み込み
+// @license      MIT
+// @icon         https://img.icons8.com/ios-filled/50/scroll.png
+// @keyword      auto scroll, infinite scroll, dynamic loading, web scraping, automation, 自动滚动, 无限滚动, 动态加载, 网页抓取, 自动化, desplazamiento automático, carga dinámica, raspado web, automatización, 自動スクロール, 無限スクロール, 動的読み込み, ウェブスクレイピング, 自動化
 // ==/UserScript==
 
-// 由Grok自动生成
 (function() {
     'use strict';
 
-    // Language translations
-    const translations = {
-        'zh-CN': {
-            startScroll: '开始滚动',
-            stopScroll: '停止滚动',
-            openConfig: '打开设置',
-            closeConfig: '关闭',
-            saveConfig: '保存',
-            configTitle: '滚动设置',
-            scrollStep: '滚动步长（像素）',
-            scrollInterval: '滚动间隔（毫秒）',
-            scrollBehavior: '滚动行为',
-            scrollBehaviorSmooth: '平滑',
-            scrollBehaviorAuto: '即时',
-            panelPosition: '面板位置',
-            panelPositionTopRight: '右上',
-            panelPositionTopLeft: '左上',
-            panelPositionBottomRight: '右下',
-            panelPositionBottomLeft: '左下',
-            maxScrollTimes: '最大滚动次数（0 为无限制）',
-            timeoutSeconds: '底部超时（秒）',
-            language: '语言',
-            languageZhCN: '中文（简体）',
-            languageEn: 'English',
-            languageEs: 'Español',
-            languageJa: '日本語',
-            saveSuccess: '配置保存成功！',
-            invalidScrollStep: '滚动步长至少为 1。',
-            invalidScrollInterval: '滚动间隔至少为 10 毫秒。',
-            invalidScrollBehavior: '无效的滚动行为。',
-            invalidPanelPosition: '无效的面板位置。',
-            invalidMaxScrollTimes: '最大滚动次数必须为 0 或更大。',
-            invalidTimeoutSeconds: '超时时间至少为 1 秒。'
-        },
+    // 语言检测和 UI 文本
+    const userLang = navigator.language || navigator.userLanguage || 'en';
+    const langPack = {
         'en': {
-            startScroll: 'Start Scroll',
-            stopScroll: 'Stop Scroll',
-            openConfig: 'Open Config',
-            closeConfig: 'Close',
-            saveConfig: 'Save',
-            configTitle: 'Scroll Settings',
-            scrollStep: 'Scroll Step (px)',
-            scrollInterval: 'Scroll Interval (ms)',
-            scrollBehavior: 'Scroll Behavior',
-            scrollBehaviorSmooth: 'Smooth',
-            scrollBehaviorAuto: 'Auto',
-            panelPosition: 'Panel Position',
-            panelPositionTopRight: 'Top Right',
-            panelPositionTopLeft: 'Top Left',
-            panelPositionBottomRight: 'Bottom Right',
-            panelPositionBottomLeft: 'Bottom Left',
-            maxScrollTimes: 'Max Scroll Times (0 for unlimited)',
-            timeoutSeconds: 'Timeout at Bottom (seconds)',
-            language: 'Language',
-            languageZhCN: 'Chinese (Simplified)',
-            languageEn: 'English',
-            languageEs: 'Spanish',
-            languageJa: 'Japanese',
-            saveSuccess: 'Configuration saved successfully!',
-            invalidScrollStep: 'Scroll Step must be at least 1.',
-            invalidScrollInterval: 'Scroll Interval must be at least 10ms.',
-            invalidScrollBehavior: 'Invalid Scroll Behavior.',
-            invalidPanelPosition: 'Invalid Panel Position.',
-            invalidMaxScrollTimes: 'Max Scroll Times must be 0 or greater.',
-            invalidTimeoutSeconds: 'Timeout must be at least 1 second.'
+            start: 'Start Scroll',
+            stop: 'Stop Scroll',
+            config: 'Open Config',
+            hide: 'Hide',
+            show: 'Show',
+            settings: 'Scroll Settings',
+            step: 'Scroll Step (px)',
+            interval: 'Scroll Interval (ms)',
+            behavior: 'Scroll Behavior',
+            position: 'Panel Position',
+            maxScroll: 'Max Scroll Times (0 for unlimited)',
+            timeout: 'Timeout at Boundary (seconds)',
+            save: 'Save',
+            close: 'Close',
+            smooth: 'Smooth',
+            auto: 'Auto',
+            instant: 'Instant',
+            linear: 'Linear',
+            topRight: 'Top Right',
+            topLeft: 'Top Left',
+            bottomRight: 'Bottom Right',
+            bottomLeft: 'Bottom Left',
+            direction: 'Scroll Direction',
+            down: 'Down 👇🏻',
+            up: 'Up 👆🏻',
+            errorStep: 'Scroll Step must be at least 1.',
+            errorInterval: 'Scroll Interval must be at least 10ms.',
+            errorBehavior: 'Invalid Scroll Behavior.',
+            errorPosition: 'Invalid Panel Position.',
+            errorMaxScroll: 'Max Scroll Times must be 0 or greater.',
+            errorTimeout: 'Timeout must be at least 1 second.',
+            errorDirection: 'Invalid Scroll Direction.',
+            saved: 'Configuration saved successfully!'
+        },
+        'zh-CN': {
+            start: '开始滚动',
+            stop: '停止滚动',
+            config: '打开配置',
+            hide: '隐藏',
+            show: '显示',
+            settings: '滚动设置',
+            step: '滚动步长 (像素)',
+            interval: '滚动间隔 (毫秒)',
+            behavior: '滚动行为',
+            position: '面板位置',
+            maxScroll: '最大滚动次数 (0为无限制)',
+            timeout: '边界超时 (秒)',
+            save: '保存',
+            close: '关闭',
+            smooth: '平滑',
+            auto: '自动',
+            instant: '立即',
+            linear: '线性',
+            topRight: '右上',
+            topLeft: '左上',
+            bottomRight: '右下',
+            bottomLeft: '左下',
+            direction: '滚动方向',
+            down: '向下 👇🏻',
+            up: '向上 👆🏻',
+            errorStep: '滚动步长至少为1。',
+            errorInterval: '滚动间隔至少为10毫秒。',
+            errorBehavior: '无效的滚动行为。',
+            errorPosition: '无效的面板位置。',
+            errorMaxScroll: '最大滚动次数必须为0或更大。',
+            errorTimeout: '超时时间至少为1秒。',
+            errorDirection: '无效的滚动方向。',
+            saved: '配置保存成功！'
         },
         'es': {
-            startScroll: 'Iniciar Desplazamiento',
-            stopScroll: 'Detener Desplazamiento',
-            openConfig: 'Abrir Configuración',
-            closeConfig: 'Cerrar',
-            saveConfig: 'Guardar',
-            configTitle: 'Configuración de Desplazamiento',
-            scrollStep: 'Paso de Desplazamiento (px)',
-            scrollInterval: 'Intervalo de Desplazamiento (ms)',
-            scrollBehavior: 'Comportamiento de Desplazamiento',
-            scrollBehaviorSmooth: 'Suave',
-            scrollBehaviorAuto: 'Instantáneo',
-            panelPosition: 'Posición del Panel',
-            panelPositionTopRight: 'Arriba Derecha',
-            panelPositionTopLeft: 'Arriba Izquierda',
-            panelPositionBottomRight: 'Abajo Derecha',
-            panelPositionBottomLeft: 'Abajo Izquierda',
-            maxScrollTimes: 'Máximo de Desplazamientos (0 para ilimitado)',
-            timeoutSeconds: 'Tiempo de Espera en el Fondo (segundos)',
-            language: 'Idioma',
-            languageZhCN: 'Chino (Simplificado)',
-            languageEn: 'Inglés',
-            languageEs: 'Español',
-            languageJa: 'Japonés',
-            saveSuccess: '¡Configuración guardada con éxito!',
-            invalidScrollStep: 'El paso de desplazamiento debe ser al menos 1.',
-            invalidScrollInterval: 'El intervalo de desplazamiento debe ser al menos 10 ms.',
-            invalidScrollBehavior: 'Comportamiento de desplazamiento inválido.',
-            invalidPanelPosition: 'Posición del panel inválida.',
-            invalidMaxScrollTimes: 'El máximo de desplazamientos debe ser 0 o mayor.',
-            invalidTimeoutSeconds: 'El tiempo de espera debe ser al menos 1 segundo.'
+            start: 'Iniciar Desplazamiento',
+            stop: 'Detener Desplazamiento',
+            config: 'Abrir Configuración',
+            hide: 'Ocultar',
+            show: 'Mostrar',
+            settings: 'Configuración de Desplazamiento',
+            step: 'Paso de Desplazamiento (px)',
+            interval: 'Intervalo de Desplazamiento (ms)',
+            behavior: 'Comportamiento de Desplazamiento',
+            position: 'Posición del Panel',
+            maxScroll: 'Máximo de Desplazamientos (0 para ilimitado)',
+            timeout: 'Tiempo de Espera en el Límite (segundos)',
+            save: 'Guardar',
+            close: 'Cerrar',
+            smooth: 'Suave',
+            auto: 'Automático',
+            instant: 'Instantáneo',
+            linear: 'Lineal',
+            topRight: 'Arriba Derecha',
+            topLeft: 'Arriba Izquierda',
+            bottomRight: 'Abajo Derecha',
+            bottomLeft: 'Abajo Izquierda',
+            direction: 'Dirección de Desplazamiento',
+            down: 'Abajo 👇🏻',
+            up: 'Arriba 👆🏻',
+            errorStep: 'El paso de desplazamiento debe ser al menos 1.',
+            errorInterval: 'El intervalo de desplazamiento debe ser al menos 10 ms.',
+            errorBehavior: 'Comportamiento de desplazamiento inválido.',
+            errorPosition: 'Posición del panel inválida.',
+            errorMaxScroll: 'El máximo de desplazamientos debe ser 0 o mayor.',
+            errorTimeout: 'El tiempo de espera debe ser al menos 1 segundo.',
+            errorDirection: 'Dirección de desplazamiento inválida.',
+            saved: '¡Configuración guardada con éxito!'
         },
         'ja': {
-            startScroll: 'スクロール開始',
-            stopScroll: 'スクロール停止',
-            openConfig: '設定を開く',
-            closeConfig: '閉じる',
-            saveConfig: '保存',
-            configTitle: 'スクロール設定',
-            scrollStep: 'スクロールステップ（ピクセル）',
-            scrollInterval: 'スクロール間隔（ミリ秒）',
-            scrollBehavior: 'スクロール動作',
-            scrollBehaviorSmooth: 'スムーズ',
-            scrollBehaviorAuto: '即時',
-            panelPosition: 'パネル位置',
-            panelPositionTopRight: '右上',
-            panelPositionTopLeft: '左上',
-            panelPositionBottomRight: '右下',
-            panelPositionBottomLeft: '左下',
-            maxScrollTimes: '最大スクロール回数（0で無制限）',
-            timeoutSeconds: '底部でのタイムアウト（秒）',
-            language: '言語',
-            languageZhCN: '中国語（簡体）',
-            languageEn: '英語',
-            languageEs: 'スペイン語',
-            languageJa: '日本語',
-            saveSuccess: '設定が正常に保存されました！',
-            invalidScrollStep: 'スクロールステップは1以上でなければなりません。',
-            invalidScrollInterval: 'スクロール間隔は10ミリ秒以上でなければなりません。',
-            invalidScrollBehavior: '無効なスクロール動作です。',
-            invalidPanelPosition: '無効なパネル位置です。',
-            invalidMaxScrollTimes: '最大スクロール回数は0以上でなければなりません。',
-            invalidTimeoutSeconds: 'タイムアウトは1秒以上でなければなりません。'
+            start: 'スクロール開始',
+            stop: 'スクロール停止',
+            config: '設定を開く',
+            hide: '非表示',
+            show: '表示',
+            settings: 'スクロール設定',
+            step: 'スクロールステップ（ピクセル）',
+            interval: 'スクロール間隔（ミリ秒）',
+            behavior: 'スクロール動作',
+            position: 'パネル位置',
+            maxScroll: '最大スクロール回数（0で無制限）',
+            timeout: '境界でのタイムアウト（秒）',
+            save: '保存',
+            close: '閉じる',
+            smooth: 'スムーズ',
+            auto: '自動',
+            instant: '即時',
+            linear: 'リニア',
+            topRight: '右上',
+            topLeft: '左上',
+            bottomRight: '右下',
+            bottomLeft: '左下',
+            direction: 'スクロール方向',
+            down: '下 👇🏻',
+            up: '上 👆🏻',
+            errorStep: 'スクロールステップは1以上でなければなりません。',
+            errorInterval: 'スクロール間隔は10ミリ秒以上でなければなりません。',
+            errorBehavior: '無効なスクロール動作です。',
+            errorPosition: '無効なパネル位置です。',
+            errorMaxScroll: '最大スクロール回数は0以上でなければなりません。',
+            errorTimeout: 'タイムアウトは1秒以上でなければなりません。',
+            errorDirection: '無効なスクロール方向です。',
+            saved: '設定が正常に保存されました！'
         }
     };
 
-    // Default configuration
+    // 默认配置
     const defaultConfig = {
-        scrollStep: 100, // Pixels per scroll
-        scrollInterval: 50, // Interval between scrolls (ms)
-        scrollBehavior: 'smooth', // Scroll behavior: smooth or auto
-        panelPosition: 'top-right', // Panel position
-        maxScrollTimes: 0, // Max scroll actions, 0 for unlimited
-        timeoutSeconds: 10, // Timeout in seconds before stopping at bottom
-        language: 'zh-CN' // Default language
+        scrollStep: 100,
+        scrollInterval: 50,
+        scrollBehavior: 'smooth',
+        panelPosition: 'top-right',
+        maxScrollTimes: 0,
+        timeoutSeconds: 10,
+        scrollDirection: 'down',
+        isPanelHidden: false,
+        language: userLang.startsWith('zh') ? 'zh-CN' : userLang.startsWith('es') ? 'es' : userLang.startsWith('ja') ? 'ja' : 'en'
     };
 
-    // Load saved configuration or use defaults
+    // 加载保存的配置或使用默认值
     let config = {
         scrollStep: GM_getValue('scrollStep', defaultConfig.scrollStep),
         scrollInterval: GM_getValue('scrollInterval', defaultConfig.scrollInterval),
@@ -174,6 +190,8 @@
         panelPosition: GM_getValue('panelPosition', defaultConfig.panelPosition),
         maxScrollTimes: GM_getValue('maxScrollTimes', defaultConfig.maxScrollTimes),
         timeoutSeconds: GM_getValue('timeoutSeconds', defaultConfig.timeoutSeconds),
+        scrollDirection: GM_getValue('scrollDirection', defaultConfig.scrollDirection),
+        isPanelHidden: GM_getValue('isPanelHidden', defaultConfig.isPanelHidden),
         language: GM_getValue('language', defaultConfig.language)
     };
 
@@ -181,195 +199,258 @@
     let scrollTimer = null;
     let scrollCount = 0;
     let lastScrollTime = 0;
-    let atBottomSince = null;
+    let atBoundarySince = null;
     let lastScrollHeight = 0;
+    let isPanelHidden = config.isPanelHidden;
+    let shadowRoot = null;
 
-    // Inject styles
-    GM_addStyle(`
-        #scrollControlPanel {
-            position: fixed;
-            ${getPanelPositionStyles(config.panelPosition)}
-            background: #fff;
-            border: 1px solid #ccc;
-            padding: 10px;
-            z-index: 10000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            border-radius: 5px;
-        }
-        #scrollConfigPanel {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            background: #fff;
-            border: 1px solid #ccc;
-            padding: 20px;
-            z-index: 10001;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-            border-radius: 5px;
-            display: none;
-            width: 300px;
-            color: #333;
-            font-family: Arial, sans-serif;
-        }
-        #scrollControlPanel button, #scrollConfigPanel button {
-            margin: 5px;
-            padding: 5px 10px;
-            cursor: pointer;
-            background: #007bff;
-            color: #fff;
-            border: none;
-            border-radius: 3px;
-            font-size: 14px;
-        }
-        #scrollControlPanel button:hover, #scrollConfigPanel button:hover {
-            background: #0056b3;
-        }
-        #scrollControlPanel .toggle-btn {
-            background: #28a745;
-        }
-        #scrollControlPanel .toggle-btn.stop {
-            background: #dc3545;
-        }
-        #scrollConfigPanel .close-btn {
-            background: #6c757d;
-        }
-        #scrollConfigPanel label {
-            display: block;
-            margin: 10px 0;
-            font-size: 14px;
-            color: #333;
-        }
-        #scrollConfigPanel input, #scrollConfigPanel select {
-            width: 100px;
-            padding: 3px;
-            margin-left: 5px;
-            border: 1px solid #ccc;
-            border-radius: 3px;
-            color: #333;
-            background: #f9f9f9;
-        }
-        #scrollConfigPanel input:hover, #scrollConfigPanel select:hover {
-            background: #e0e0e0;
-        }
-        #scrollConfigPanel h3 {
-            margin: 0 0 10px;
-            font-size: 16px;
-            color: #333;
-        }
-    `);
+    // 创建 Shadow DOM 并注入样式
+    function createShadowDOM() {
+        const container = document.createElement('div');
+        shadowRoot = container.attachShadow({ mode: 'open' });
+        document.body.appendChild(container);
 
-    // Get styles for panel position
-    function getPanelPositionStyles(position) {
+        const style = document.createElement('style');
+        style.textContent = `
+            #scrollControlPanel {
+                position: fixed;
+                background: #fff;
+                border: 1px solid #ccc;
+                padding: 10px;
+                z-index: 10000;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+                border-radius: 5px;
+                transition: opacity 0.3s ease;
+            }
+            #scrollControlPanel.hidden {
+                opacity: 0;
+                pointer-events: none;
+            }
+            #scrollControlPanel.show {
+                opacity: 1;
+                pointer-events: auto;
+            }
+            #scrollShowBtn {
+                position: fixed;
+                background: #007bff;
+                color: #fff;
+                border: none;
+                padding: 5px 10px;
+                border-radius: 3px;
+                cursor: pointer;
+                z-index: 10001;
+                display: none;
+            }
+            #scrollShowBtn.show {
+                display: block;
+            }
+            #scrollConfigPanel {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: #fff;
+                border: 1px solid #ccc;
+                padding: 20px;
+                z-index: 10002;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+                border-radius: 5px;
+                display: none;
+                width: 300px;
+                color: #333;
+                font-family: Arial, sans-serif;
+            }
+            #scrollControlPanel button, #scrollConfigPanel button, #scrollShowBtn {
+                margin: 5px;
+                padding: 5px 10px;
+                cursor: pointer;
+                background: #007bff;
+                color: #fff;
+                border: none;
+                border-radius: 3px;
+                font-size: 14px;
+            }
+            #scrollControlPanel button:hover, #scrollConfigPanel button:hover, #scrollShowBtn:hover {
+                background: #0056b3;
+            }
+            #scrollControlPanel .toggle-btn {
+                background: #28a745;
+            }
+            #scrollControlPanel .toggle-btn.stop {
+                background: #dc3545;
+            }
+            #scrollConfigPanel .close-btn {
+                background: #6c757d;
+            }
+            #scrollConfigPanel label {
+                display: block;
+                margin: 10px 0;
+                font-size: 14px;
+                color: #333;
+            }
+            #scrollConfigPanel input, #scrollConfigPanel select {
+                width: 100px;
+                padding: 3px;
+                margin-left: 5px;
+                border: 1px solid #ccc;
+                border-radius: 3px;
+                color: #333;
+                background: #f9f9f9;
+            }
+            #scrollConfigPanel input:hover, #scrollConfigPanel select:hover {
+                background: #e0e0e0;
+            }
+            #scrollConfigPanel h3 {
+                margin: 0 0 10px;
+                font-size: 16px;
+                color: #333;
+            }
+        `;
+        shadowRoot.appendChild(style);
+    }
+
+    // 获取面板位置样式
+    function getPanelPositionStyles(position, isShowButton = false) {
+        const baseOffset = '20px';
+        const showButtonOffset = isShowButton ? '80px' : baseOffset;
         switch (position) {
             case 'top-left':
-                return 'top: 20px; left: 20px;';
+                return `top: ${showButtonOffset}; left: ${baseOffset}; right: auto; bottom: auto;`;
             case 'top-right':
-                return 'top: 20px; right: 20px;';
+                return `top: ${showButtonOffset}; right: ${baseOffset}; left: auto; bottom: auto;`;
             case 'bottom-left':
-                return 'bottom: 20px; left: 20px;';
+                return `bottom: ${showButtonOffset}; left: ${baseOffset}; right: auto; top: auto;`;
             case 'bottom-right':
-                return 'bottom: 20px; right: 20px;';
+                return `bottom: ${showButtonOffset}; right: ${baseOffset}; left: auto; top: auto;`;
             default:
-                return 'top: 20px; right: 20px;';
+                return `top: ${showButtonOffset}; right: ${baseOffset}; left: auto; bottom: auto;`;
         }
     }
 
-    // Get translation for current language
+    // 获取当前语言的翻译
     function t(key) {
-        return translations[config.language][key] || translations['en'][key];
+        return langPack[config.language][key] || langPack['en'][key];
     }
 
-    // Create control panel
+    // 创建控制面板
     function createControlPanel() {
         const panel = document.createElement('div');
         panel.id = 'scrollControlPanel';
+        panel.className = isPanelHidden ? 'hidden' : 'show';
         panel.innerHTML = `
-            <button id="toggleScrollBtn" class="toggle-btn">${t('startScroll')}</button>
-            <button id="openConfigBtn">${t('openConfig')}</button>
+            <button id="toggleScrollBtn" class="toggle-btn">${t('start')}</button>
+            <button id="openConfigBtn">${t('config')}</button>
+            <button id="hidePanelBtn">${t('hide')}</button>
         `;
-        document.body.appendChild(panel);
+        shadowRoot.appendChild(panel);
 
-        // Bind events
-        document.getElementById('toggleScrollBtn').addEventListener('click', toggleScroll);
-        document.getElementById('openConfigBtn').addEventListener('click', openConfigPanel);
+        const showBtn = document.createElement('button');
+        showBtn.id = 'scrollShowBtn';
+        showBtn.className = isPanelHidden ? 'show' : '';
+        showBtn.textContent = t('show');
+        shadowRoot.appendChild(showBtn);
+
+        // 绑定事件
+        panel.querySelector('#toggleScrollBtn').addEventListener('click', toggleScroll);
+        panel.querySelector('#openConfigBtn').addEventListener('click', openConfigPanel);
+        panel.querySelector('#hidePanelBtn').addEventListener('click', togglePanelVisibility);
+        showBtn.addEventListener('click', togglePanelVisibility);
     }
 
-    // Create configuration panel
+    // 创建配置面板
     function createConfigPanel() {
         const configPanel = document.createElement('div');
         configPanel.id = 'scrollConfigPanel';
         configPanel.innerHTML = `
-            <h3>${t('configTitle')}</h3>
-            <label>${t('scrollStep')}: <input type="number" id="scrollStepInput" value="${config.scrollStep}" min="1"></label>
-            <label>${t('scrollInterval')}: <input type="number" id="scrollIntervalInput" value="${config.scrollInterval}" min="10"></label>
-            <label>${t('scrollBehavior')}: 
+            <h3>${t('settings')}</h3>
+            <label>${t('step')}: <input type="number" id="scrollStepInput" value="${config.scrollStep}" min="1"></label>
+            <label>${t('interval')}: <input type="number" id="scrollIntervalInput" value="${config.scrollInterval}" min="10"></label>
+            <label>${t('behavior')}: 
                 <select id="scrollBehaviorSelect">
-                    <option value="smooth" ${config.scrollBehavior === 'smooth' ? 'selected' : ''}>${t('scrollBehaviorSmooth')}</option>
-                    <option value="auto" ${config.scrollBehavior === 'auto' ? 'selected' : ''}>${t('scrollBehaviorAuto')}</option>
+                    <option value="smooth" ${config.scrollBehavior === 'smooth' ? 'selected' : ''}>${t('smooth')}</option>
+                    <option value="auto" ${config.scrollBehavior === 'auto' ? 'selected' : ''}>${t('auto')}</option>
+                    <option value="instant" ${config.scrollBehavior === 'instant' ? 'selected' : ''}>${t('instant')}</option>
+                    <option value="linear" ${config.scrollBehavior === 'linear' ? 'selected' : ''}>${t('linear')}</option>
                 </select>
             </label>
-            <label>${t('panelPosition')}: 
+            <label>${t('position')}: 
                 <select id="panelPositionSelect">
-                    <option value="top-right" ${config.panelPosition === 'top-right' ? 'selected' : ''}>${t('panelPositionTopRight')}</option>
-                    <option value="top-left" ${config.panelPosition === 'top-left' ? 'selected' : ''}>${t('panelPositionTopLeft')}</option>
-                    <option value="bottom-right" ${config.panelPosition === 'bottom-right' ? 'selected' : ''}>${t('panelPositionBottomRight')}</option>
-                    <option value="bottom-left" ${config.panelPosition === 'bottom-left' ? 'selected' : ''}>${t('panelPositionBottomLeft')}</option>
+                    <option value="top-right" ${config.panelPosition === 'top-right' ? 'selected' : ''}>${t('topRight')}</option>
+                    <option value="top-left" ${config.panelPosition === 'top-left' ? 'selected' : ''}>${t('topLeft')}</option>
+                    <option value="bottom-right" ${config.panelPosition === 'bottom-right' ? 'selected' : ''}>${t('bottomRight')}</option>
+                    <option value="bottom-left" ${config.panelPosition === 'bottom-left' ? 'selected' : ''}>${t('bottomLeft')}</option>
                 </select>
             </label>
-            <label>${t('maxScrollTimes')}: <input type="number" id="maxScrollTimesInput" value="${config.maxScrollTimes}" min="0"></label>
-            <label>${t('timeoutSeconds')}: <input type="number" id="timeoutSecondsInput" value="${config.timeoutSeconds}" min="1"></label>
+            <label>${t('maxScroll')}: <input type="number" id="maxScrollTimesInput" value="${config.maxScrollTimes}" min="0"></label>
+            <label>${t('timeout')}: <input type="number" id="timeoutSecondsInput" value="${config.timeoutSeconds}" min="1"></label>
+            <label>${t('direction')}: 
+                <select id="scrollDirectionSelect">
+                    <option value="down" ${config.scrollDirection === 'down' ? 'selected' : ''}>${t('down')}</option>
+                    <option value="up" ${config.scrollDirection === 'up' ? 'selected' : ''}>${t('up')}</option>
+                </select>
+            </label>
             <label>${t('language')}: 
                 <select id="languageSelect">
-                    <option value="zh-CN" ${config.language === 'zh-CN' ? 'selected' : ''}>${t('languageZhCN')}</option>
-                    <option value="en" ${config.language === 'en' ? 'selected' : ''}>${t('languageEn')}</option>
-                    <option value="es" ${config.language === 'es' ? 'selected' : ''}>${t('languageEs')}</option>
-                    <option value="ja" ${config.language === 'ja' ? 'selected' : ''}>${t('languageJa')}</option>
+                    <option value="zh-CN" ${config.language === 'zh-CN' ? 'selected' : ''}>${t('zh-CN')}</option>
+                    <option value="en" ${config.language === 'en' ? 'selected' : ''}>${t('en')}</option>
+                    <option value="es" ${config.language === 'es' ? 'selected' : ''}>${t('es')}</option>
+                    <option value="ja" ${config.language === 'ja' ? 'selected' : ''}>${t('ja')}</option>
                 </select>
             </label>
-            <button id="saveConfigBtn">${t('saveConfig')}</button>
-            <button id="closeConfigBtn" class="close-btn">${t('closeConfig')}</button>
+            <button id="saveConfigBtn">${t('save')}</button>
+            <button id="closeConfigBtn" class="close-btn">${t('close')}</button>
         `;
-        document.body.appendChild(configPanel);
+        shadowRoot.appendChild(configPanel);
 
-        // Bind events
-        document.getElementById('saveConfigBtn').addEventListener('click', saveConfig);
-        document.getElementById('closeConfigBtn').addEventListener('click', closeConfigPanel);
+        // 绑定事件
+        configPanel.querySelector('#saveConfigBtn').addEventListener('click', saveConfig);
+        configPanel.querySelector('#closeConfigBtn').addEventListener('click', closeConfigPanel);
     }
 
-    // Open configuration panel
+    // 切换面板显示/隐藏
+    function togglePanelVisibility() {
+        isPanelHidden = !isPanelHidden;
+        GM_setValue('isPanelHidden', isPanelHidden);
+        const panel = shadowRoot.querySelector('#scrollControlPanel');
+        const showBtn = shadowRoot.querySelector('#scrollShowBtn');
+        panel.className = isPanelHidden ? 'hidden' : 'show';
+        showBtn.className = isPanelHidden ? 'show' : '';
+        updatePanelPosition();
+    }
+
+    // 打开配置面板
     function openConfigPanel() {
-        const configPanel = document.getElementById('scrollConfigPanel');
+        const configPanel = shadowRoot.querySelector('#scrollConfigPanel');
         configPanel.style.display = 'block';
     }
 
-    // Close configuration panel
+    // 关闭配置面板
     function closeConfigPanel() {
-        const configPanel = document.getElementById('scrollConfigPanel');
+        const configPanel = shadowRoot.querySelector('#scrollConfigPanel');
         configPanel.style.display = 'none';
     }
 
-    // Toggle scrolling
+    // 切换滚动
     function toggleScroll() {
-        const toggleBtn = document.getElementById('toggleScrollBtn');
+        const toggleBtn = shadowRoot.querySelector('#toggleScrollBtn');
         if (isScrolling) {
             clearInterval(scrollTimer);
             isScrolling = false;
-            atBottomSince = null;
-            toggleBtn.textContent = t('startScroll');
+            atBoundarySince = null;
+            toggleBtn.textContent = t('start');
             toggleBtn.classList.remove('stop');
         } else {
             scrollCount = 0;
             lastScrollHeight = document.documentElement.scrollHeight;
-            atBottomSince = null;
+            atBoundarySince = null;
             startScroll();
             isScrolling = true;
-            toggleBtn.textContent = t('stopScroll');
+            toggleBtn.textContent = t('stop');
             toggleBtn.classList.add('stop');
         }
     }
 
-    // Start scrolling
+    // 开始滚动
     function startScroll() {
         if (scrollTimer) clearInterval(scrollTimer);
 
@@ -378,55 +459,56 @@
             if (now - lastScrollTime < config.scrollInterval) return;
 
             lastScrollTime = now;
-            window.scrollBy({ top: config.scrollStep, behavior: config.scrollBehavior });
+            const scrollAmount = config.scrollDirection === 'down' ? config.scrollStep : -config.scrollStep;
+            if (config.scrollBehavior === 'linear' || config.scrollBehavior === 'instant') {
+                window.scrollBy({ top: scrollAmount });
+            } else {
+                window.scrollBy({ top: scrollAmount, behavior: config.scrollBehavior });
+            }
             scrollCount++;
 
-            // Check if max scroll times reached
+            // 检查是否达到最大滚动次数
             if (config.maxScrollTimes > 0 && scrollCount >= config.maxScrollTimes) {
                 clearInterval(scrollTimer);
                 isScrolling = false;
-                atBottomSince = null;
-                document.getElementById('toggleScrollBtn').textContent = t('startScroll');
-                document.getElementById('toggleScrollBtn').classList.remove('stop');
-                console.log('Reached max scroll times');
+                atBoundarySince = null;
+                shadowRoot.querySelector('#toggleScrollBtn').textContent = t('start');
+                shadowRoot.querySelector('#toggleScrollBtn').classList.remove('stop');
+                console.log('达到最大滚动次数');
                 return;
             }
 
-            // Check if at page bottom
-            const isAtBottom = window.innerHeight + Math.ceil(window.scrollY) >= document.documentElement.scrollHeight;
-            if (isAtBottom) {
+            // 检查是否到达页面边界
+            const isAtBottom = config.scrollDirection === 'down' && window.innerHeight + Math.ceil(window.scrollY) >= document.documentElement.scrollHeight;
+            const isAtTop = config.scrollDirection === 'up' && window.scrollY <= 0;
+
+            if (isAtBottom || isAtTop) {
                 const currentScrollHeight = document.documentElement.scrollHeight;
-                if (currentScrollHeight > lastScrollHeight) {
-                    // New content loaded, reset timeout
+                if (currentScrollHeight !== lastScrollHeight) {
                     lastScrollHeight = currentScrollHeight;
-                    atBottomSince = null;
-                    console.log('New content loaded, continuing scroll');
+                    atBoundarySince = null;
+                    console.log('检测到新内容，继续滚动');
                 } else {
-                    // No new content, start or continue timeout
-                    if (!atBottomSince) {
-                        atBottomSince = now;
-                    }
-                    if (now - atBottomSince >= config.timeoutSeconds * 1000) {
-                        // Timeout reached, stop scrolling
+                    if (!atBoundarySince) atBoundarySince = now;
+
+                    if (atBoundarySince && now - atBoundarySince >= config.timeoutSeconds * 1000) {
                         clearInterval(scrollTimer);
                         isScrolling = false;
-                        atBottomSince = null;
-                        document.getElementById('toggleScrollBtn').textContent = t('startScroll');
-                        document.getElementById('toggleScrollBtn').classList.remove('stop');
-                        console.log('Timeout reached, no new content, stopping scroll');
+                        atBoundarySince = null;
+                        shadowRoot.querySelector('#toggleScrollBtn').textContent = t('start');
+                        shadowRoot.querySelector('#toggleScrollBtn').classList.remove('stop');
+                        console.log('达到超时，无新内容，停止滚动');
                         return;
                     }
-                    // Continue trying to scroll to trigger loading
-                    console.log('At bottom, attempting to trigger more content');
+                    console.log(`到达${isAtBottom ? '底部' : '顶部'}，尝试触发更多内容`);
                 }
             } else {
-                // Not at bottom, reset timeout
-                atBottomSince = null;
+                atBoundarySince = null;
             }
         }, config.scrollInterval / 2);
     }
 
-    // Detect manual scrolling to pause auto-scroll
+    // 检测手动滚动以暂停自动滚动
     let manualScrollTimeout = null;
     window.addEventListener('scroll', () => {
         if (isScrolling && Date.now() - lastScrollTime > config.scrollInterval * 2) {
@@ -438,39 +520,86 @@
         }
     });
 
-    // Save configuration
-    function saveConfig() {
-        const scrollStep = parseInt(document.getElementById('scrollStepInput').value);
-        const scrollInterval = parseInt(document.getElementById('scrollIntervalInput').value);
-        const scrollBehavior = document.getElementById('scrollBehaviorSelect').value;
-        const panelPosition = document.getElementById('panelPositionSelect').value;
-        const maxScrollTimes = parseInt(document.getElementById('maxScrollTimesInput').value);
-        const timeoutSeconds = parseInt(document.getElementById('timeoutSecondsInput').value);
-        const language = document.getElementById('languageSelect').value;
+    // 更新面板位置
+    function updatePanelPosition() {
+        const controlPanel = shadowRoot.querySelector('#scrollControlPanel');
+        const showBtn = shadowRoot.querySelector('#scrollShowBtn');
+        if (controlPanel) {
+            controlPanel.style.top = '';
+            controlPanel.style.right = '';
+            controlPanel.style.bottom = '';
+            controlPanel.style.left = '';
+            controlPanel.style.cssText = `
+                position: fixed !important;
+                ${getPanelPositionStyles(config.panelPosition)}
+                background: #fff;
+                border: 1px solid #ccc;
+                padding: 10px;
+                z-index: 10000;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+                border-radius: 5px;
+                transition: opacity 0.3s ease;
+                ${isPanelHidden ? 'opacity: 0; pointer-events: none;' : 'opacity: 1; pointer-events: auto;'}
+            `;
+        }
+        if (showBtn) {
+            showBtn.style.top = '';
+            showBtn.style.right = '';
+            showBtn.style.bottom = '';
+            showBtn.style.left = '';
+            showBtn.style.cssText = `
+                position: fixed !important;
+                ${getPanelPositionStyles(config.panelPosition, true)}
+                background: #007bff;
+                color: #fff;
+                border: none;
+                padding: 5px 10px;
+                border-radius: 3px;
+                cursor: pointer;
+                z-index: 10001;
+                display: ${isPanelHidden ? 'block' : 'none'};
+            `;
+        }
+    }
 
-        // Validate inputs
+    // 保存配置
+    function saveConfig() {
+        const scrollStep = parseInt(shadowRoot.querySelector('#scrollStepInput').value);
+        const scrollInterval = parseInt(shadowRoot.querySelector('#scrollIntervalInput').value);
+        const scrollBehavior = shadowRoot.querySelector('#scrollBehaviorSelect').value;
+        const panelPosition = shadowRoot.querySelector('#panelPositionSelect').value;
+        const maxScrollTimes = parseInt(shadowRoot.querySelector('#maxScrollTimesInput').value);
+        const timeoutSeconds = parseInt(shadowRoot.querySelector('#timeoutSecondsInput').value);
+        const scrollDirection = shadowRoot.querySelector('#scrollDirectionSelect').value;
+        const language = shadowRoot.querySelector('#languageSelect').value;
+
+        // 验证输入
         if (isNaN(scrollStep) || scrollStep < 1) {
-            alert(t('invalidScrollStep'));
+            alert(t('errorStep'));
             return;
         }
         if (isNaN(scrollInterval) || scrollInterval < 10) {
-            alert(t('invalidScrollInterval'));
+            alert(t('errorInterval'));
             return;
         }
-        if (!['smooth', 'auto'].includes(scrollBehavior)) {
-            alert(t('invalidScrollBehavior'));
+        if (!['smooth', 'auto', 'instant', 'linear'].includes(scrollBehavior)) {
+            alert(t('errorBehavior'));
             return;
         }
         if (!['top-right', 'top-left', 'bottom-right', 'bottom-left'].includes(panelPosition)) {
-            alert(t('invalidPanelPosition'));
+            alert(t('errorPosition'));
             return;
         }
         if (isNaN(maxScrollTimes) || maxScrollTimes < 0) {
-            alert(t('invalidMaxScrollTimes'));
+            alert(t('errorMaxScroll'));
             return;
         }
         if (isNaN(timeoutSeconds) || timeoutSeconds < 1) {
-            alert(t('invalidTimeoutSeconds'));
+            alert(t('errorTimeout'));
+            return;
+        }
+        if (!['down', 'up'].includes(scrollDirection)) {
+            alert(t('errorDirection'));
             return;
         }
         if (!['zh-CN', 'en', 'es', 'ja'].includes(language)) {
@@ -478,60 +607,53 @@
             return;
         }
 
-        // Update config
+        // 更新配置
         config.scrollStep = scrollStep;
         config.scrollInterval = scrollInterval;
         config.scrollBehavior = scrollBehavior;
         config.panelPosition = panelPosition;
         config.maxScrollTimes = maxScrollTimes;
         config.timeoutSeconds = timeoutSeconds;
+        config.scrollDirection = scrollDirection;
         config.language = language;
 
-        // Save to storage
+        // 保存到存储
         GM_setValue('scrollStep', config.scrollStep);
         GM_setValue('scrollInterval', config.scrollInterval);
         GM_setValue('scrollBehavior', config.scrollBehavior);
         GM_setValue('panelPosition', config.panelPosition);
         GM_setValue('maxScrollTimes', config.maxScrollTimes);
         GM_setValue('timeoutSeconds', config.timeoutSeconds);
+        GM_setValue('scrollDirection', config.scrollDirection);
         GM_setValue('language', config.language);
 
-        // Update panel position
-        const controlPanel = document.getElementById('scrollControlPanel');
-        controlPanel.style.cssText = `
-            position: fixed;
-            ${getPanelPositionStyles(config.panelPosition)}
-            background: #fff;
-            border: 1px solid #ccc;
-            padding: 10px;
-            z-index: 10000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-            border-radius: 5px;
-        `;
-
-        // Close config panel
-        closeConfigPanel();
-
-        // Recreate panels to update language
-        document.getElementById('scrollControlPanel').remove();
-        document.getElementById('scrollConfigPanel').remove();
+        // 强制更新面板位置和语言
+        updatePanelPosition();
+        shadowRoot.querySelector('#scrollControlPanel').remove();
+        shadowRoot.querySelector('#scrollShowBtn').remove();
+        shadowRoot.querySelector('#scrollConfigPanel').remove();
         createControlPanel();
         createConfigPanel();
 
-        // Notify user
-        alert(t('saveSuccess'));
+        // 关闭配置面板
+        closeConfigPanel();
 
-        // Restart scrolling if active
+        // 通知用户
+        alert(t('saved'));
+
+        // 如果正在滚动，重新开始
         if (isScrolling) {
             clearInterval(scrollTimer);
             scrollCount = 0;
             lastScrollHeight = document.documentElement.scrollHeight;
-            atBottomSince = null;
+            atBoundarySince = null;
             startScroll();
         }
     }
 
-    // Initialize
+    // 初始化
+    createShadowDOM();
     createControlPanel();
     createConfigPanel();
+    updatePanelPosition();
 })();
