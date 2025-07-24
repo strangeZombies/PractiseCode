@@ -5,7 +5,7 @@
 // @name:es      Desplazamiento Automático con Carga Dinámica
 // @name:ja      自動スクロール（動的読み込み対応）
 // @namespace    https://github.com/strangeZombies/PractiseCode
-// @version      1.6
+// @version      1.7
 // @description  Automatically scrolls up or down with customizable settings for speed, interval, and behavior (smooth, auto, instant, linear). Supports dynamic content loading with configurable timeout at page boundaries, panel positioning (top-left, top-right, bottom-left, bottom-right), and hide/show panel with saved state. Multilingual UI (English, Chinese, Spanish, Japanese) for enhanced usability and SEO. Ideal for web scraping, content browsing, and automation. / 自动向上或向下滚动，支持动态内容加载，带可配置的页面边界超时。可自定义滚动速度、间隔和行为（平滑、自动、立即、线性），面板位置（左上、右上、左下、右下），以及隐藏/显示功能（状态持久保存）。支持多语言界面（英文、中文、西班牙语、日语），提升使用体验和SEO。适合网页抓取、内容浏览和自动化。
 // @description:zh-CN  自动向上或向下滚动，支持动态内容加载，带可配置的页面边界超时。可自定义滚动速度、间隔和行为（平滑、自动、立即、线性），面板位置（左上、右上、左下、右下），以及隐藏/显示功能（状态持久保存）。支持多语言界面（英文、中文、西班牙语、日语），提升使用体验和SEO。适合网页抓取、内容浏览和自动化。
 // @description:en     Automatically scrolls up or down with customizable settings for speed, interval, and behavior (smooth, auto, instant, linear). Supports dynamic content loading with configurable timeout at page boundaries, panel positioning (top-left, top-right, bottom-left, bottom-right), and hide/show panel with saved state. Multilingual UI (English, Chinese, Spanish, Japanese) for enhanced usability and SEO. Ideal for web scraping, content browsing, and automation.
@@ -23,6 +23,12 @@
 
 (function() {
     'use strict';
+
+    // 防止在 iframe 中运行
+    if (window.self !== window.top) {
+        console.log('Script running in iframe, exiting.');
+        return;
+    }
 
     // 语言检测和 UI 文本
     const userLang = navigator.language || navigator.userLanguage || 'en';
@@ -53,6 +59,11 @@
             direction: 'Scroll Direction',
             down: 'Down 👇🏻',
             up: 'Up 👆🏻',
+            language: 'Language',
+            'zh-CN': 'Chinese (Simplified)',
+            en: 'English',
+            es: 'Spanish',
+            ja: 'Japanese',
             errorStep: 'Scroll Step must be at least 1.',
             errorInterval: 'Scroll Interval must be at least 10ms.',
             errorBehavior: 'Invalid Scroll Behavior.',
@@ -60,6 +71,7 @@
             errorMaxScroll: 'Max Scroll Times must be 0 or greater.',
             errorTimeout: 'Timeout must be at least 1 second.',
             errorDirection: 'Invalid Scroll Direction.',
+            errorLanguage: 'Invalid Language.',
             saved: 'Configuration saved successfully!'
         },
         'zh-CN': {
@@ -88,6 +100,11 @@
             direction: '滚动方向',
             down: '向下 👇🏻',
             up: '向上 👆🏻',
+            language: '语言',
+            'zh-CN': '中文（简体）',
+            en: '英文',
+            es: '西班牙语',
+            ja: '日语',
             errorStep: '滚动步长至少为1。',
             errorInterval: '滚动间隔至少为10毫秒。',
             errorBehavior: '无效的滚动行为。',
@@ -95,6 +112,7 @@
             errorMaxScroll: '最大滚动次数必须为0或更大。',
             errorTimeout: '超时时间至少为1秒。',
             errorDirection: '无效的滚动方向。',
+            errorLanguage: '无效的语言。',
             saved: '配置保存成功！'
         },
         'es': {
@@ -123,6 +141,11 @@
             direction: 'Dirección de Desplazamiento',
             down: 'Abajo 👇🏻',
             up: 'Arriba 👆🏻',
+            language: 'Idioma',
+            'zh-CN': 'Chino (Simplificado)',
+            en: 'Inglés',
+            es: 'Español',
+            ja: 'Japonés',
             errorStep: 'El paso de desplazamiento debe ser al menos 1.',
             errorInterval: 'El intervalo de desplazamiento debe ser al menos 10 ms.',
             errorBehavior: 'Comportamiento de desplazamiento inválido.',
@@ -130,6 +153,7 @@
             errorMaxScroll: 'El máximo de desplazamientos debe ser 0 o mayor.',
             errorTimeout: 'El tiempo de espera debe ser al menos 1 segundo.',
             errorDirection: 'Dirección de desplazamiento inválida.',
+            errorLanguage: 'Idioma inválido.',
             saved: '¡Configuración guardada con éxito!'
         },
         'ja': {
@@ -158,6 +182,11 @@
             direction: 'スクロール方向',
             down: '下 👇🏻',
             up: '上 👆🏻',
+            language: '言語',
+            'zh-CN': '中国語（簡体）',
+            en: '英語',
+            es: 'スペイン語',
+            ja: '日本語',
             errorStep: 'スクロールステップは1以上でなければなりません。',
             errorInterval: 'スクロール間隔は10ミリ秒以上でなければなりません。',
             errorBehavior: '無効なスクロール動作です。',
@@ -165,6 +194,7 @@
             errorMaxScroll: '最大スクロール回数は0以上でなければなりません。',
             errorTimeout: 'タイムアウトは1秒以上でなければなりません。',
             errorDirection: '無効なスクロール方向です。',
+            errorLanguage: '無効な言語です。',
             saved: '設定が正常に保存されました！'
         }
     };
@@ -204,9 +234,15 @@
     let isPanelHidden = config.isPanelHidden;
     let shadowRoot = null;
 
-    // 创建 Shadow DOM 并注入样式
+    // 创建 Shadow DOM，仅调用一次
     function createShadowDOM() {
+        // 检查是否已存在 Shadow DOM
+        if (shadowRoot) {
+            console.log('Shadow DOM already exists, skipping creation.');
+            return;
+        }
         const container = document.createElement('div');
+        container.id = 'scroll-control-container';
         shadowRoot = container.attachShadow({ mode: 'open' });
         document.body.appendChild(container);
 
@@ -329,11 +365,18 @@
 
     // 获取当前语言的翻译
     function t(key) {
-        return langPack[config.language][key] || langPack['en'][key];
+        const lang = langPack[config.language] || langPack['en'];
+        return lang[key] || langPack['en'][key] || key; // 回退到英文或键名本身
     }
 
     // 创建控制面板
     function createControlPanel() {
+        // 移除现有面板（如果存在）
+        const existingPanel = shadowRoot.querySelector('#scrollControlPanel');
+        if (existingPanel) existingPanel.remove();
+        const existingShowBtn = shadowRoot.querySelector('#scrollShowBtn');
+        if (existingShowBtn) existingShowBtn.remove();
+
         const panel = document.createElement('div');
         panel.id = 'scrollControlPanel';
         panel.className = isPanelHidden ? 'hidden' : 'show';
@@ -355,10 +398,16 @@
         panel.querySelector('#openConfigBtn').addEventListener('click', openConfigPanel);
         panel.querySelector('#hidePanelBtn').addEventListener('click', togglePanelVisibility);
         showBtn.addEventListener('click', togglePanelVisibility);
+
+        updatePanelPosition();
     }
 
     // 创建配置面板
     function createConfigPanel() {
+        // 移除现有配置面板（如果存在）
+        const existingConfigPanel = shadowRoot.querySelector('#scrollConfigPanel');
+        if (existingConfigPanel) existingConfigPanel.remove();
+
         const configPanel = document.createElement('div');
         configPanel.id = 'scrollConfigPanel';
         configPanel.innerHTML = `
@@ -413,21 +462,21 @@
         GM_setValue('isPanelHidden', isPanelHidden);
         const panel = shadowRoot.querySelector('#scrollControlPanel');
         const showBtn = shadowRoot.querySelector('#scrollShowBtn');
-        panel.className = isPanelHidden ? 'hidden' : 'show';
-        showBtn.className = isPanelHidden ? 'show' : '';
+        if (panel) panel.className = isPanelHidden ? 'hidden' : 'show';
+        if (showBtn) showBtn.className = isPanelHidden ? 'show' : '';
         updatePanelPosition();
     }
 
     // 打开配置面板
     function openConfigPanel() {
         const configPanel = shadowRoot.querySelector('#scrollConfigPanel');
-        configPanel.style.display = 'block';
+        if (configPanel) configPanel.style.display = 'block';
     }
 
     // 关闭配置面板
     function closeConfigPanel() {
         const configPanel = shadowRoot.querySelector('#scrollConfigPanel');
-        configPanel.style.display = 'none';
+        if (configPanel) configPanel.style.display = 'none';
     }
 
     // 切换滚动
@@ -437,16 +486,20 @@
             clearInterval(scrollTimer);
             isScrolling = false;
             atBoundarySince = null;
-            toggleBtn.textContent = t('start');
-            toggleBtn.classList.remove('stop');
+            if (toggleBtn) {
+                toggleBtn.textContent = t('start');
+                toggleBtn.classList.remove('stop');
+            }
         } else {
             scrollCount = 0;
             lastScrollHeight = document.documentElement.scrollHeight;
             atBoundarySince = null;
             startScroll();
             isScrolling = true;
-            toggleBtn.textContent = t('stop');
-            toggleBtn.classList.add('stop');
+            if (toggleBtn) {
+                toggleBtn.textContent = t('stop');
+                toggleBtn.classList.add('stop');
+            }
         }
     }
 
@@ -472,8 +525,11 @@
                 clearInterval(scrollTimer);
                 isScrolling = false;
                 atBoundarySince = null;
-                shadowRoot.querySelector('#toggleScrollBtn').textContent = t('start');
-                shadowRoot.querySelector('#toggleScrollBtn').classList.remove('stop');
+                const toggleBtn = shadowRoot.querySelector('#toggleScrollBtn');
+                if (toggleBtn) {
+                    toggleBtn.textContent = t('start');
+                    toggleBtn.classList.remove('stop');
+                }
                 console.log('达到最大滚动次数');
                 return;
             }
@@ -495,8 +551,11 @@
                         clearInterval(scrollTimer);
                         isScrolling = false;
                         atBoundarySince = null;
-                        shadowRoot.querySelector('#toggleScrollBtn').textContent = t('start');
-                        shadowRoot.querySelector('#toggleScrollBtn').classList.remove('stop');
+                        const toggleBtn = shadowRoot.querySelector('#toggleScrollBtn');
+                        if (toggleBtn) {
+                            toggleBtn.textContent = t('start');
+                            toggleBtn.classList.remove('stop');
+                        }
                         console.log('达到超时，无新内容，停止滚动');
                         return;
                     }
@@ -603,7 +662,7 @@
             return;
         }
         if (!['zh-CN', 'en', 'es', 'ja'].includes(language)) {
-            alert('Invalid language.');
+            alert(t('errorLanguage'));
             return;
         }
 
@@ -627,13 +686,10 @@
         GM_setValue('scrollDirection', config.scrollDirection);
         GM_setValue('language', config.language);
 
-        // 强制更新面板位置和语言
-        updatePanelPosition();
-        shadowRoot.querySelector('#scrollControlPanel').remove();
-        shadowRoot.querySelector('#scrollShowBtn').remove();
-        shadowRoot.querySelector('#scrollConfigPanel').remove();
+        // 更新面板和语言
         createControlPanel();
         createConfigPanel();
+        updatePanelPosition();
 
         // 关闭配置面板
         closeConfigPanel();
