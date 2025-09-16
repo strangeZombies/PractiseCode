@@ -1,0 +1,1371 @@
+### Tuwunel 配置
+###
+### 此文件为自动生成文件。在仓库中的更改/贡献将被覆盖！
+###
+### 在配置服务器之前，您应重命名此文件。可在源代码的 `src/core/config/mod.rs` 中对文档和默认值进行贡献。此文件在构建时生成。
+###
+### 所有预填充的值均为相应配置选项的默认值。
+###
+### 您必须至少编辑所有标有“您需要编辑此项”的配置选项以适应您的环境。
+###
+### 更多信息，请参见：
+### https://tuwunel.chat/configuration.html
+
+[global]
+
+# `server_name` 是此服务器的显示名称。它用作用户和房间 ID/别名的后缀。
+#
+# 有关反向代理和委托的文档，请参见：
+# https://tuwunel.chat/deploying/generic.html#setting-up-the-reverse-proxy
+#
+# 另见文件末尾的 `[global.well_known]` 配置部分。
+#
+# 委托示例：
+# - https://matrix.org/.well-known/matrix/server
+# - https://matrix.org/.well-known/matrix/client
+#
+# 您需要编辑此项。设置后无法更改，除非擦除数据库。
+#
+# 示例："girlboss.ceo"
+#
+#server_name =
+
+# 这是 Tuwunel 保存其数据（包括媒体）的唯一目录。注意：此目录以前为 "/var/lib/matrix-conduit"。
+#
+# 您需要编辑此项。
+#
+# 示例："/var/lib/tuwunel"
+#
+#database_path =
+
+# 用户注册时显示名称后添加的文本，前面会带一个空格。在 Conduit 中，此项为闪电表情符号。
+#
+# 要禁用，请设置为 ""（空字符串）。
+#
+#new_user_displayname_suffix = "💕"
+
+# Tuwunel 默认监听的地址（IPv4 或 IPv6）。
+#
+# 如果使用 Docker 或容器 NAT 网络设置，此项必须为 "0.0.0.0"。
+#
+# 要监听多个地址，请指定一个向量，例如 ["127.0.0.1", "::1"]。
+#
+#address = ["127.0.0.1", "::1"]
+
+# Tuwunel 监听的端口。
+#
+# 有关反向代理的设置，请参见：
+# https://tuwunel.chat/deploying/generic.html#setting-up-the-reverse-proxy
+#
+# 如果使用 Docker，不要更改此项，您需要将外部端口映射到此端口。
+#
+# 要监听多个端口，请指定一个向量，例如 [8080, 8448]。
+#
+#port = 8008
+
+# Tuwunel 监听的 UNIX 套接字。
+#
+# Tuwunel 不能同时监听 IP 地址和 UNIX 套接字。如果监听 UNIX 套接字，必须移除/注释掉 `address` 键。
+#
+# 请确保您的反向代理有权访问此套接字文件，可通过将反向代理添加到 'tuwunel' 组或使用 `unix_socket_perms` 授予全局读写权限（最低 666）。
+#
+# 示例："/run/tuwunel/tuwunel.sock"
+#
+#unix_socket_path =
+
+# UNIX 套接字的默认权限（八进制）。
+#
+#unix_socket_perms = 660
+
+# Tuwunel 支持使用 RocksDB 的备份引擎 API 进行在线数据库备份。要使用此功能，请设置 Tuwunel 可写入的数据库备份路径。
+#
+# 更多信息，请参见：
+# https://tuwunel.chat/maintenance.html#backups
+#
+# 示例："/opt/tuwunel-db-backups"
+#
+#database_backup_path =
+
+# 如果使用 `database_backup_path`，保留的在线 RocksDB 数据库备份数量，超过此数量将删除最旧的备份。
+#
+#database_backups_to_keep = 1
+
+# 设置任意浮点值以乘以 Tuwunel 的内存 LRU 缓存，例如 "auth_chain_cache_capacity"。
+#
+# 如果您有大量内存可用，可以提高此值以提升性能。
+#
+# 如果内存较低，减少此值可能更合适。
+#
+# 默认情况下，个别缓存（如 "auth_chain_cache_capacity"）会根据 CPU 核心数进行缩放。
+#
+#cache_capacity_modifier = 1.0
+
+# 设置任意浮点值（以兆字节为单位），告知数据库引擎可用于数据库读取缓存的内存量。
+#
+# 如果您有大量内存可用，可以提高此值以提升性能。
+#
+# 与个别 LRU 缓存类似，此值会根据 CPU 核心数进行缩放。
+#
+# 默认为 128.0 + (64.0 * CPU 核心数)。
+#
+#db_cache_capacity_mb = 系统而异
+
+# 设置任意浮点值（以兆字节为单位），告知数据库引擎可用于数据库写入缓存的内存量。
+#
+# 如果您有大量内存可用，可以提高此值以提升性能。
+#
+# 与个别 LRU 缓存类似，此值会根据 CPU 核心数进行缩放。
+#
+# 默认为 48.0 + (4.0 * CPU 核心数)。
+#
+#db_write_buffer_capacity_mb = 系统而异
+
+# 此项未记录。请为此项贡献文档。
+#
+#pdu_cache_capacity = 系统而异
+
+# 此项未记录。请为此项贡献文档。
+#
+#auth_chain_cache_capacity = 系统而异
+
+# 此项未记录。请为此项贡献文档。
+#
+#shorteventid_cache_capacity = 系统而异
+
+# 此项未记录。请为此项贡献文档。
+#
+#eventidshort_cache_capacity = 系统而异
+
+# 此项未记录。请为此项贡献文档。
+#
+#eventid_pdu_cache_capacity = 系统而异
+
+# 此项未记录。请为此项贡献文档。
+#
+#shortstatekey_cache_capacity = 系统而异
+
+# 此项未记录。请为此项贡献文档。
+#
+#statekeyshort_cache_capacity = 系统而异
+
+# 此项未记录。请为此项贡献文档。
+#
+#servernameevent_data_cache_capacity = 系统而异
+
+# 此项未记录。请为此项贡献文档。
+#
+#stateinfo_cache_capacity = 系统而异
+
+# 此项未记录。请为此项贡献文档。
+#
+#roomid_spacehierarchy_cache_capacity = 系统而异
+
+# DNS 内存缓存中存储的最大条目数。条目大小可能不同，因此请谨慎大幅提高此值。仅当使用外部 DNS 缓存时才减少此值。请注意，systemd-resolved *不*视为外部缓存，即使配置了也如此。
+#
+#dns_cache_entries = 32768
+
+# DNS 缓存中条目的最小生存时间（秒）。默认值对大多数管理员来说可能显得较高，这是设计使然，因为大多数 NXDOMAIN 长时间有效（例如，服务器不再运行 Matrix）。仅当使用外部 DNS 缓存时才减少此值。
+#
+#dns_min_ttl = 10800
+
+# DNS 缓存中 NXDOMAIN 条目的最小生存时间（秒）。此值对服务器高效联合至关重要。NXDOMAIN 被假定不会返回联合，并会被积极缓存，而不是不断重新检查。
+#
+# 默认为 3 天，因为这些几乎很少是误报。
+#
+#dns_min_ttl_nxdomain = 259200
+
+# DNS 名称服务器在超时或错误后的重试次数。
+#
+#dns_attempts = 10
+
+# DNS 查询的等待回复时间（秒）。请注意，某些域的递归查询可能需要几秒钟，因此此值不宜过低，特别是在较慢的硬件或解析器上。
+#
+#dns_timeout = 10
+
+# 在 DNS 错误时回退到 TCP。如果名称服务器不支持，请设置为 false。
+#
+#dns_tcp_fallback = true
+
+# 启用以查询所有名称服务器，直到找到域。这在 hickory_resolver 中称为 "trust_negative_responses"。如果第一个名称服务器返回 NXDOMAIN 或空的 NOERROR 响应，这可以避免无用的 DNS 查询。
+#
+#query_all_nameservers = true
+
+# 仅使用 TCP 查询指定的名称服务器，而不是 UDP。
+#
+# 如果在容器环境中运行 Tuwunel，可能需要启用此配置选项。更多详情，请参见：
+# https://tuwunel.chat/troubleshooting.html#potential-dns-issues-when-using-docker
+#
+#query_over_tcp_only = false
+
+# DNS A/AAAA 记录查找策略
+#
+# 接受以下选项之一的数字：
+# 1 - Ipv4Only（仅查询 A 记录，不查询 AAAA/IPv6）
+#
+# 2 - Ipv6Only（仅查询 AAAA 记录，不查询 A/IPv4）
+#
+# 3 - Ipv4AndIpv6（并行查询 A 和 AAAA 记录，使用最先返回成功响应的记录）
+#
+# 4 - Ipv6thenIpv4（查询 AAAA 记录，如果失败则查询 A 记录）
+#
+# 5 - Ipv4thenIpv6（查询 A 记录，如果失败则查询 AAAA 记录）
+#
+# 如果您没有 IPv6 网络，为了更好的 DNS 性能，建议设置为 Ipv4Only（1），因为即使 AAAA 记录查询成功，您也不会使用其内容。
+#
+#ip_lookup_strategy = 5
+
+# 文件上传的最大请求大小（字节）。默认为 20MB。
+#
+#max_request_size = 20971520
+
+# 此项未记录。请为此项贡献文档。
+#
+#max_fetch_prev_events = 192
+
+# 默认/基础连接超时（秒）。仅用于 URL 预览和更新/新闻端点检查。
+#
+#request_conn_timeout = 10
+
+# 默认/基础请求超时（秒）。等待从其他服务器接收更多数据的时间。仅用于 URL 预览、更新/新闻和杂项端点检查。
+#
+#request_timeout = 35
+
+# 默认/基础请求总超时（秒）。整个请求的时间限制。此值设置得很高，以避免取消健康的请求，同时作为后备。仅用于 URL 预览和更新/新闻端点检查。
+#
+#request_total_timeout = 320
+
+# 默认/基础空闲连接池超时（秒）。仅用于 URL 预览和更新/新闻端点检查。
+#
+#request_idle_timeout = 5
+
+# 默认/基础每个主机的最大空闲连接数。仅用于 URL 预览和更新/新闻端点检查。默认为 1，因为通常可以重复使用相同的开放连接。
+#
+#request_idle_per_host = 1
+
+# 联合 well-known 解析连接超时（秒）。
+#
+#well_known_conn_timeout = 6
+
+# 联合 HTTP well-known 解析请求超时（秒）。
+#
+#well_known_timeout = 10
+
+# 联合客户端请求超时（秒）。您肯定希望此值较高，以应对极大型房间加入、慢速家庭服务器、自身资源等情况。
+#
+#federation_timeout = 300
+
+# 联合客户端空闲连接池超时（秒）。
+#
+#federation_idle_timeout = 25
+
+# 联合客户端每个主机的最大空闲连接数。默认为 1，因为通常可以重复使用相同的开放连接。
+#
+#federation_idle_per_host = 1
+
+# 联合发送者请求超时（秒）。远程服务器处理发送事务可能需要一段时间。
+#
+#sender_timeout = 180
+
+# 联合发送者空闲连接池超时（秒）。
+#
+#sender_idle_timeout = 180
+
+# 联合发送者事务重试回退限制（秒）。
+#
+#sender_retry_backoff_limit = 86400
+
+# 应用程序服务 URL 请求连接超时。默认为 35 秒，因为应用程序服务通常托管在同一网络内。
+#
+#appservice_timeout = 35
+
+# 应用程序服务 URL 空闲连接池超时（秒）。
+#
+#appservice_idle_timeout = 300
+
+# 通知网关推送者空闲连接池超时。
+#
+#pusher_idle_timeout = 15
+
+# 从客户端接收请求的最长时间（秒）。
+#
+#client_receive_timeout = 75
+
+# 处理从客户端接收的请求的最长时间（秒）。
+#
+#client_request_timeout = 180
+
+# 向客户端传输响应的最长时间（秒）。
+#
+#client_response_timeout = 120
+
+# 客户端请求正常关闭的宽限期（秒）。
+#
+#client_shutdown_timeout = 10
+
+# 联合请求正常关闭的宽限期（秒）。
+#
+#sender_shutdown_timeout = 5
+
+# 启用注册。如果设置为 false，则任何用户都无法在此服务器上注册。
+#
+# 如果设置为 true 且未配置令牌，则只有在设置以下选项为 true 时，用户才能在没有第二步验证的情况下注册：
+# `yes_i_am_very_very_sure_i_want_an_open_registration_server_prone_to_abuse`
+#
+# 如果您希望仅通过令牌注册，请配置 `registration_token` 或 `registration_token_file`。
+#
+#allow_registration = false
+
+# 启用此设置将允许任何人无限制注册。这会使您的服务器容易受到滥用。
+#
+#yes_i_am_very_very_sure_i_want_an_open_registration_server_prone_to_abuse = false
+
+# 新用户创建账户时必须提供的静态注册令牌。如果未设置且 `allow_registration` 为 true，
+# 您必须将 `yes_i_am_very_very_sure_i_want_an_open_registration_server_prone_to_abuse` 设置为 true 以允许无条件开放注册。
+#
+# 您需要编辑此项或使用 registration_token_file。
+#
+# 示例："o&^uCtes4HPf0Vu@F20jQeeWE7"
+#
+#registration_token =
+
+# 系统上存储额外注册令牌的文件路径。如果令牌之间用空格分隔，可添加多个令牌。
+#
+# Tuwunel 必须能够访问该文件，且文件不能为空。
+#
+# 示例："/etc/tuwunel/.reg_token"
+#
+#registration_token_file =
+
+# 控制是否允许加密房间和事件。
+#
+#allow_encryption = true
+
+# 控制是否允许联合。不建议在启用后禁用此项，因为可能导致联合中断。
+#
+#allow_federation = true
+
+# 允许向自身发送联合请求。
+#
+# 这不是预期的行为，如果联合请求发送给自己，很可能是 bug。此选项目前主要用于开发目的。
+#
+#federation_loopback = false
+
+# 如果用户离开房间，代表用户自动调用 /forget。这是 MSC4267 “自动忘记离开的房间” 的一部分。
+#
+#forget_forced_upon_leave = false
+
+# 设置为 true 以要求通常无需身份验证的个人资料检索端点（GET）"/_matrix/client/v3/profile/{userId}" 需要身份验证。
+#
+# 这可以防止个人资料被抓取。
+#
+#require_auth_for_profile_requests = false
+
+# 设置为 true 以允许您的服务器公共房间目录进行联合。设置为 false 可防止 /publicRooms 抓取，但会禁止外部用户查看您服务器的公共房间目录。如果完全禁用联合（`allow_federation`），则此项默认为 false。
+#
+#allow_public_room_directory_over_federation = false
+
+# 设置为 true 以允许未经客户端身份验证（访问令牌）查询您的服务器公共房间目录。设置为 false 可防止 /publicRooms 抓取。
+#
+#allow_public_room_directory_without_auth = false
+
+# 允许未经身份验证的访客用户访问 TURN 凭据。
+#
+# 这是 Synapse 的 `turn_allow_guests` 配置选项的等效项。允许任何未经身份验证的用户调用端点 `/_matrix/client/v3/voip/turnServer`。
+#
+# 您不太可能需要启用此项，因为所有主要客户端都支持对此端点的身份验证，并可防止潜在机器人滥用您的 TURN 服务器。
+#
+#turn_allow_guests = false
+
+# 设置为 true 以锁定您的服务器公共房间目录，仅允许管理员发布房间到房间目录。启用此项后，所有用户仍可取消发布。
+#
+#lockdown_public_room_directory = false
+
+# 设置为 true 以允许联合设备显示名称 / 允许外部用户查看您的设备显示名称。如果完全禁用联合（`allow_federation`），则此项默认为 false。出于隐私原因，最好禁用此项。
+#
+#allow_device_name_federation = false
+
+# 配置选项以允许或禁止来自 `/_matrix/federation/v1/query/profile` 的本地用户个人资料的传入联合请求。
+#
+# 提高本地用户（如显示名称）的隐私性，但某些远程用户在尝试邀请您加入 DM 或房间时可能会收到错误的“此用户不存在”错误。还可防止个人资料抓取。
+#
+# 如果禁用 `allow_federation`，此项默认为 false。
+#
+#allow_inbound_profile_lookup_federation_requests = true
+
+# 允许普通用户创建房间。应用程序服务和管理员始终允许创建房间。
+#
+#allow_room_creation = true
+
+# 设置为 false 以禁止用户加入或创建 Tuwunel 未正式支持的房间版本。
+#
+# Tuwunel 正式支持房间版本 6 - 11。
+#
+# Tuwunel 对版本 3 - 5 的支持略为实验性（但实际运行良好）。
+#
+#allow_unstable_room_versions = true
+
+# Tuwunel 创建房间时使用的默认房间版本。
+#
+# 根据规范，房间版本 11 是默认值。
+#
+#default_room_version = 11
+
+# 此项未记录。请为此项贡献文档。
+#
+#allow_jaeger = false
+
+# 此项未记录。请为此项贡献文档。
+#
+#jaeger_filter = "info"
+
+# 如果启用了 `perf_measurements` 编译时功能，将启用使用 tracing_flame 收集折叠堆栈跟踪分析的追踪跨度。生成的分析文件可使用 inferno[1]、speedscope[2] 或其他工具进行可视化。
+#
+# [1]: https://github.com/jonhoo/inferno
+# [2]: www.speedscope.app
+#
+#tracing_flame = false
+
+# 此项未记录。请为此项贡献文档。
+#
+#tracing_flame_filter = "info"
+
+# 此项未记录。请为此项贡献文档。
+#
+#tracing_flame_output_path = "./tracing.folded"
+
+# 示例：
+#
+# - 无代理（默认）：
+#
+#       proxy = "none"
+#
+# - 全局代理，在文件底部创建部分：
+#
+#       [global.proxy]
+#       global = { url = "socks5h://localhost:9050" }
+#
+# - 为某些域设置代理：
+#
+#       [global.proxy]
+#       [[global.proxy.by_domain]]
+#       url = "socks5h://localhost:9050"
+#       include = ["*.onion", "matrix.myspecial.onion"]
+#       exclude = ["*.myspecial.onion"]
+#
+# 包含与排除：
+#
+# - 如果 include 为空列表，则假定为 `["*"]`。
+#
+# - 如果一个域同时匹配 exclude 和 include 列表，只有当 include 规则比 exclude 规则更具体时才会使用代理。在上述示例中，代理将用于 `ordinary.onion`、`matrix.myspecial.onion`，但不用于 `hello.myspecial.onion`。
+#
+#proxy = "none"
+
+# 此处列出的服务器将用于获取其他服务器的公钥（公证信任密钥服务器）。
+#
+# 目前，Tuwunel 不支持传入批量密钥请求，因此此列表应仅包含其他 Synapse 服务器。
+#
+# 示例：["matrix.org", "tchncs.de"]
+#
+#trusted_servers = ["matrix.org"]
+
+# 是否首先查询 `trusted_servers` 中列出的服务器，还是首先查询源服务器。为了最佳安全性，建议首先查询源服务器，以尽量减少对受损信任服务器的暴露。为了最大化联合/加入性能，可以设置为 true，但在设置之前应评估其他首先查询信任服务器的选项。
+#
+#query_trusted_key_servers_first = false
+
+# 是否在房间加入时首先查询 `trusted_servers` 中列出的服务器。此选项将暴露给受损信任服务器的风险限制在房间加入操作。加入操作需要从多个源服务器收集密钥，可能会导致显著延迟。因此，默认设置为 true 以缓解意外延迟。建议安全敏感的用户或愿意容忍延迟的用户将其设置为 false。请注意，如果将 `query_trusted_key_servers_first` 设置为 true，则此选项将被忽略。
+#
+#query_trusted_key_servers_first_on_join = true
+
+# 仅查询信任服务器的密钥，永不查询源服务器。此选项适用于使用 `trusted_servers` 作为转发代理以缓存和去重请求的集群或自定义部署。公证服务器默认不作为转发代理，因此除非您确切知道自己在做什么，否则不要启用此项。
+#
+#only_query_trusted_key_servers = false
+
+# 每个信任服务器批量查询的最大密钥数量。
+#
+#trusted_server_batch_size = 1024
+
+# Tuwunel 的最大日志级别。允许 debug、info、warn 或 error。
+#
+# 另见：
+# https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html#directives
+#
+# **注意**：
+# 对于发布构建，tracing 框架配置为仅实现高于 error 的级别，以避免编译二进制文件中跟踪宏的不必要开销。对于调试构建，此限制不适用。
+#
+#log = "info"
+
+# 使用 ANSI 颜色输出日志。
+#
+#log_colors = true
+
+# 配置将与日志一起输出的跨度事件。
+#
+#log_span_events = "none"
+
+# 配置 TUWUNEL_LOG EnvFilter 是否使用正则表达式匹配值。参见 tracing_subscriber 文档中的指令部分。
+#
+#log_filter_regex = true
+
+# 在跟踪日志输出中切换显示 ThreadId。
+#
+#log_thread_ids = false
+
+# OpenID 令牌的过期时间/生存时间（秒）。
+#
+# 这些 OpenID 令牌主要用于 Matrix 账户集成（例如 Element 中的 Vector 集成），*不是* OIDC/OpenID Connect 等。
+#
+#openid_token_ttl = 3600
+
+# 允许现有会话为另一个客户端生成登录令牌。这需要交互式身份验证，但存在安全隐患，因为恶意客户端可能利用此机制生成多个会话。默认启用。
+#
+#login_via_existing_session = true
+
+# 登录令牌的过期时间/生存时间（毫秒）。
+#
+# 这些是用于 m.login.token 端点的短生命周期令牌。用于允许现有会话创建新会话。参见 login_via_existing_session。
+#
+#login_token_ttl = 120000
+
+# 如果不使用共享密钥（"turn_secret"），则提供给客户端的静态 TURN 用户名。建议使用共享密钥而非静态凭据。
+#
+#turn_username = false
+
+# 如果不使用共享密钥（"turn_secret"），则提供给客户端的静态 TURN 密码。建议使用共享密钥而非静态凭据。
+#
+#turn_password = false
+
+# 要使用的 TURN URI/服务器的向量列表。
+#
+# 将 "example.turn.uri" 替换为您的 TURN 域名，例如 coturn 的 "realm" 配置选项。如果使用 TLS 上的 TURN，请将 URI 前缀 "turn:" 替换为 "turns:"。
+#
+# 示例：["turn:example.turn.uri?transport=udp", "turn:example.turn.uri?transport=tcp"]
+#
+#turn_uris = []
+
+# 用于生成 HMAC-SHA1 哈希的 TURN 密钥，用于用户名和密码生成。
+#
+# 这更安全，但如果需要，您可以使用传统的静态用户名/密码凭据。
+#
+#turn_secret = false
+
+# 用于读取 TURN 密钥的文件路径。
+#
+# 此选项优先于 "turn_secret"，如果无效或无法打开则回退到 "turn_secret"。
+#
+# 示例："/etc/tuwunel/.turn_secret"
+#
+#turn_secret_file =
+
+# TURN 生存时间（秒）。
+#
+#turn_ttl = 86400
+
+# 新注册用户将自动加入的房间 ID 或房间别名列表/向量。指定的房间必须是您在服务器上至少加入过一次的公共房间。
+#
+# 示例：["#tuwunel:tuwunel.chat", "!eoIzvAvVwY23LPDay8:tuwunel.chat"]
+#
+#auto_join_rooms = []
+
+# 配置选项以自动停用尝试加入以下内容的用户账户：
+# - 禁止的房间
+# - 禁止的房间别名
+# - 包含禁止服务器名称的房间别名或 ID
+#
+# 如果您的禁止列表仅包含恶意房间或服务器，且任何善意用户都不会尝试加入，则此选项可能有用，可自动解决问题而无需管理员干预。
+#
+# 这还将使用户离开所有房间。联合（例如远程房间邀请）在此处被忽略。
+#
+# 默认为 false，因为房间可能因非 moderation 相关的原因被禁止，且此操作会完全停用用户。
+#
+#auto_deactivate_banned_room_attempts = false
+
+# RocksDB 日志级别。这与 Tuwunel 的日志级别不同。这是 RocksDB 引擎/库的日志级别，显示在数据库文件夹/路径中的 `LOG` 文件中。Tuwunel 会通过 tracing 正常记录 RocksDB 错误，或在严重情况下触发 panic 以确保安全。
+#
+#rocksdb_log_level = "error"
+
+# 此项未记录。请为此项贡献文档。
+#
+#rocksdb_log_stderr = false
+
+# RocksDB `LOG` 文件在旋转前的最大大小（字节）。默认为 4MB（字节）。
+#
+#rocksdb_max_log_file_size = 4194304
+
+# RocksDB 强制旋转日志前的时间（秒）。
+#
+#rocksdb_log_time_to_roll = 0
+
+# 设置为 true 以使用针对 HDD（较慢的设备存储）的 RocksDB 配置选项。
+#
+# 值得注意的是，默认情况下，Tuwunel 将使用启用直接 IO 的 RocksDB。通常，这通过绕过缓冲 IO（系统页面缓存）来提高性能。然而，在某些不常见的设置中，直接 IO 可能会导致数据库操作问题。这在 FUSE 文件系统以及可能的 ZFS 文件系统中已被观察到。RocksDB 通常会处理/纠正这些问题，但无法适应所有设置。如果您遇到任何奇怪的 RocksDB 问题，请尝试启用此选项以关闭直接 IO，并如果此选项解决了您的问题，请在 Tuwunel Matrix 房间中报告。
+#
+# 更多信息，请参见：
+# https://github.com/facebook/rocksdb/wiki/Direct-IO
+#
+#rocksdb_optimize_for_spinning_disks = false
+
+# 启用直接 IO 以通过无缓冲 IO 提高数据库性能。
+#
+# 有关直接 IO 和 RocksDB 的更多详情，请参见：
+# https://github.com/facebook/rocksdb/wiki/Direct-IO
+#
+# 如果数据库所在的 文件系统不支持直接 IO（如 FUSE 或可能的 ZFS 等复杂文件系统设置），请将此选项设置为 false。
+#
+#rocksdb_direct_io = true
+
+# RocksDB 用于数据库操作（如清理、同步、刷新、压缩等）的并行线程数。设置为 0 以使用所有逻辑线程。默认为 CPU 逻辑线程数。
+#
+#rocksdb_parallelism_threads = 系统而异
+
+# RocksDB 保留的最大 LOG 文件数量。*不能*设置为 0。必须至少为 1。默认为 3，因为除非用于调试/排查 RocksDB 错误，这些文件用处不大。
+#
+#rocksdb_max_log_files = 3
+
+# RocksDB 数据库使用的压缩类型。
+#
+# 可用选项为 "zstd"、"bz2"、"lz4" 或 "none"。
+#
+# 建议使用 ZSTD，因为它在速度/性能、存储、IO 放大和 CPU 使用之间取得了良好的平衡。为了更高性能但更少压缩（使用更多存储空间）和更少 CPU 使用，请使用 LZ4。
+#
+# 更多详情，请参见：
+# https://github.com/facebook/rocksdb/wiki/Compression
+#
+# "none" 将禁用压缩。
+#
+#rocksdb_compression_algo = "zstd"
+
+# 指定压缩算法的压缩级别。
+#
+# 默认值为 32767，RocksDB 内部将其读取为默认魔法数字，并转换为库的默认压缩级别，因为它们各不相同。参见其 `kDefaultCompressionLevel`。
+#
+# 注意，当使用默认值时，我们可能会用专门为 Tuwunel 定制的设置覆盖它。
+#
+#rocksdb_compression_level = 32767
+
+# RocksDB 最底层/数据的压缩级别。默认值为 32767，RocksDB 内部将其读取为默认魔法数字，并转换为库的默认压缩级别，因为它们各不相同。参见其 `kDefaultCompressionLevel`。
+#
+# 由于这是最底层（通常是旧的且最少使用的数据），在此处使用非常高的压缩级别可能是可取的，因为这些数据不太可能被使用。研究您选择的压缩算法。
+#
+# 注意，当使用默认值时，我们可能会用专门为 Tuwunel 定制的设置覆盖它。
+#
+#rocksdb_bottommost_compression_level = 32767
+
+# 是否启用 RocksDB 的 "bottommost_compression"。
+#
+# 以更多 CPU 使用为代价，这将进一步压缩数据库以减少存储使用。如果您试图减少数据库的存储使用，建议与 ZSTD 压缩一起使用此选项以获得最佳压缩效果。
+#
+# 更多详情，请参见：
+# https://github.com/facebook/rocksdb/wiki/Compression
+#
+#rocksdb_bottommost_compression = true
+
+# 数据库恢复模式（针对 RocksDB WAL 损坏）。
+#
+# 当服务器报告损坏并拒绝启动时使用此选项。设置为模式 2（PointInTime）以从损坏中干净恢复。服务器将从最后一次良好状态继续，可能比崩溃前几秒或几分钟。客户端可能需要运行“清除缓存并重新加载”以适应回滚。成功后，您可以将模式重置为默认值并重新启动。请注意，在某些情况下，PointInTime 模式下运行至少 30 分钟后，损坏错误可能仍未清除。
+#
+# 作为最后的努力，如果 PointInTime 无法修复或解决任何问题，您可以尝试模式 3（SkipAnyCorruptedRecord），但这将使服务器处于潜在的不一致状态。
+#
+# 默认模式 1（TolerateCorruptedTailRecords）将在关闭期间自动删除数据库中最后一个损坏的条目，但仅此而已。极不可能导致客户端不同步。要禁用任何形式的静默回滚，请设置为模式 0（AbsoluteConsistency）。
+#
+# 选项包括：
+# 0 = AbsoluteConsistency
+# 1 = TolerateCorruptedTailRecords（默认）
+# 2 = PointInTime（尝试恢复时使用）
+# 3 = SkipAnyCorruptedRecord（您已使 Tuwunel 保修失效）
+#
+# 更多信息，请参见：
+# https://github.com/facebook/rocksdb/wiki/WAL-Recovery-Modes
+#
+# 有关恢复损坏数据库的更多详情，请参见：
+# https://tuwunel.chat/troubleshooting.html#database-corruption
+#
+#rocksdb_recovery_mode = 1
+
+# 启用或禁用 RocksDB 的偏执 SST 文件检查。这可以通过进一步的安全检查提高 RocksDB 数据库一致性，但可能会影响性能。
+#
+# 更多信息，请参见：
+# https://github.com/facebook/rocksdb/wiki/Online-Verification#columnfamilyoptionsparanoid_file_checks
+#
+#rocksdb_paranoid_file_checks = false
+
+# 在运行时启用或禁用 RocksDB 的校验和验证。校验和通常通过硬件加速， overhead 较低；在 RocksDB 中默认启用。较旧或较慢的平台可能通过禁用此项获得性能提升。
+#
+#rocksdb_checksums = true
+
+# 启用 RocksDB 的“原子刷新”模式。此选项不适用于用户。未来版本可能移除或忽略此选项。偏执的用户可能启用原子刷新以可能提高数据库完整性，但会以性能为代价。
+#
+#rocksdb_atomic_flush = false
+
+# 数据库修复模式（针对 RocksDB SST 损坏）。
+#
+# 当服务器在运行或 panic 时报告损坏时使用此选项。如果服务器拒绝启动，请首先使用恢复模式选项。启动后发生的包含“SST”缩写的损坏错误可能需要此选项。
+#
+# - 建议在运行修复之前备份数据库目录。
+#
+# - 运行修复后建议禁用修复模式并重新启动服务器。
+#
+# 更多详情，请参见：
+# https://tuwunel.chat/troubleshooting.html#database-corruption
+#
+#rocksdb_repair = false
+
+# 此项未记录。请为此项贡献文档。
+#
+#rocksdb_read_only = false
+
+# 此项未记录。请为此项贡献文档。
+#
+#rocksdb_secondary = false
+
+# 为压缩线程启用空闲 CPU 优先级。默认不启用此项，以防止在繁忙系统上压缩落后太远。
+#
+#rocksdb_compaction_prio_idle = false
+
+# 为压缩线程启用空闲 IO 优先级。这可防止服务器操作中出现意外延迟，通常是个好主意。默认启用。
+#
+#rocksdb_compaction_ioprio_idle = true
+
+# 启用 RocksDB 压缩。您绝不应该将此选项设置为 false。如果由于某些原因您需要将此选项用于故障排除或 bug，请在 Tuwunel Matrix 房间中联系我们，提供信息和详情。
+#
+# 禁用压缩将导致数据库显著膨胀和爆炸性增长，性能逐渐下降，磁盘读/写不必要增加，以及关机和启动变慢。
+#
+#rocksdb_compaction = true
+
+# 统计信息收集级别。某些显示数据库统计信息的管理员命令可能需要设置此选项。较高的设置可能会影响数据库性能。
+#
+# 选项为 0 到 6 的数字：
+# 0 = 无统计。
+# 1 = 发布模式下无统计（默认）。
+# 2 到 3 = 无性能影响的统计。
+# 3 到 5 = 可能有性能影响的统计。
+# 6 = 所有统计。
+#
+#rocksdb_stats_level = 1
+
+# 可配置的密码，用于登录服务器机器人账户（当前为 `@conduit`），用于紧急故障排除，例如恢复/重新创建管理员房间或邀请自己返回。
+#
+# 其他返回管理员房间的方法，请参见：
+# https://tuwunel.chat/troubleshooting.html#lost-access-to-admin-room
+#
+# 一旦取消设置此密码，出于安全考虑，所有会话将被登出。
+#
+# 示例："F670$2CP@Hw8mG7RY1$%!#Ic7YA"
+#
+#emergency_password =
+
+# 此项未记录。请为此项贡献文档。
+#
+#notification_push_path = "/_matrix/push/v1/notify"
+
+# 允许本地（仅您的服务器）状态更新/请求。
+#
+# 请注意，Tuwunel 上的状态非常快，不像 Synapse。如果使用传出状态，必须启用此项。
+#
+#allow_local_presence = true
+
+# 允许传入的联合状态更新/请求。
+#
+# 此选项接收来自其他服务器的状态更新，但除非 `allow_outgoing_presence` 为 true，否则不会发送任何更新。请注意，Tuwunel 上的状态非常快，不像 Synapse。
+#
+#allow_incoming_presence = true
+
+# 允许传出状态更新/请求。
+#
+# 此选项向其他服务器发送状态更新，但除非 `allow_incoming_presence` 为 true，否则不会接收任何更新。请注意，Tuwunel 上的状态非常快，不像 Synapse。如果使用传出状态，必须同时启用 `allow_local_presence`。
+#
+#allow_outgoing_presence = true
+
+# 在没有状态更新后的多少秒内您将变为闲置状态。默认为 5 分钟。
+#
+#presence_idle_timeout_s = 300
+
+# 在没有状态更新后的多少秒内您将变为离线状态。默认为 30 分钟。
+#
+#presence_offline_timeout_s = 1800
+
+# 为远程用户启用状态闲置计时器。
+#
+# 提供禁用选项作为对参与许多大型房间或资源有限的服务器的优化。禁用可能会导致某些远程用户的状态错误（例如卡在在线状态）。
+#
+#presence_timeout_remote_users = true
+
+# 允许从远程服务器接收传入的已读回执。
+#
+#allow_incoming_read_receipts = true
+
+# 允许向远程服务器发送已读回执。
+#
+#allow_outgoing_read_receipts = true
+
+# 允许向联合发送传出输入更新。
+#
+#allow_outgoing_typing = true
+
+# 允许从联合接收传入输入更新。
+#
+#allow_incoming_typing = true
+
+# 联合用户可表示输入的最长时间。
+#
+#typing_federation_timeout_s = 30
+
+# 本地客户端可表示输入的最短时间。这不会覆盖客户端停止输入的请求。它仅在没有停止请求的情况下强制执行最小值。
+#
+#typing_client_timeout_min_s = 15
+
+# 本地客户端可表示输入的最长时间。
+#
+#typing_client_timeout_max_s = 45
+
+# 设置为 true 以让 Tuwunel 使用 zstd 压缩 HTTP 响应体。如果 Tuwunel 未使用 `zstd_compression` 功能构建，则此选项无效。请注意，启用 HTTP 压缩可能会削弱 TLS。大多数用户无需启用此项。在决定启用之前，请参见 https://breachattack.com/ 和 https://wikipedia.org/wiki/BREACH。
+#
+#zstd_compression = false
+
+# 设置为 true 以让 Tuwunel 使用 gzip 压缩 HTTP 响应体。如果 Tuwunel 未使用 `gzip_compression` 功能构建，则此选项无效。请注意，启用 HTTP 压缩可能会削弱 TLS。大多数用户无需启用此项。在决定启用之前，请参见 https://breachattack.com/ 和 https://wikipedia.org/wiki/BREACH。
+#
+# 如果您加入了大量房间，您可能需要启用此项以减少显著大的响应体。
+#
+#gzip_compression = false
+
+# 设置为 true 以让 Tuwunel 使用 brotli 压缩 HTTP 响应体。如果 Tuwunel 未使用 `brotli_compression` 功能构建，则此选项无效。请注意，启用 HTTP 压缩可能会削弱 TLS。大多数用户无需启用此项。在决定启用之前，请参见 https://breachattack.com/ 和 https://wikipedia.org/wiki/BREACH。
+#
+#brotli_compression = false
+
+# 设置为 true 以允许用户类型为“访客”的注册。某些客户端（如 Element）会尝试自动注册访客用户。
+#
+#allow_guest_registration = false
+
+# 设置为 true 以在管理员房间中记录访客注册。如果您是公共家庭服务器，这些记录可能会显得嘈杂或不必要。
+#
+#log_guest_registrations = false
+
+# 设置为 true 以允许访客注册/用户自动加入 `auto_join_rooms` 中指定的任何房间。
+#
+#allow_guests_auto_join_rooms = false
+
+# 启用旧版未经身份验证的 Matrix 媒体存储库端点。这些端点包括：
+# - /_matrix/media/*/config
+# - /_matrix/media/*/upload
+# - /_matrix/media/*/preview_url
+# - /_matrix/media/*/download/*
+# - /_matrix/media/*/thumbnail/*
+#
+# 经过身份验证的等效端点始终启用。
+#
+# 默认为 false。
+#
+#allow_legacy_media = false
+
+# 此项未记录。请为此项贡献文档。
+#
+#freeze_legacy_media = true
+
+# 在启动时检查媒体目录的一致性：
+# 1. 当启用 `media_compat_file_link` 时，此检查将在 Conduit 和 Tuwunel 之间切换时升级媒体。必须启用这两个选项以处理此情况。
+# 2. 当从媒体目录中删除媒体时，此检查还将删除其数据库条目。
+#
+# 如果这些检查不适用于您的用例，且您的媒体目录非常大，将此项设置为 false 可减少启动时间。
+#
+#media_startup_check = true
+
+# 通过创建媒体的符号链接启用与 Conduit 媒体目录的向后兼容性。
+#
+# 仅当您计划再次使用 Conduit 时才需要此选项。否则，将此项设置为 false 可减少文件系统杂乱和维护这些符号链接的开销。现在默认禁用此项。您仍可返回上游 Conduit，但必须至少运行一次 Tuwunel，并将此项设置为 true，并允许 media_startup_check 发生，然后关闭以返回 Conduit。
+#
+#media_compat_file_link = false
+
+# 作为媒体启动检查的一部分，从数据库中修剪缺失的媒体。
+#
+# 这意味着如果您从媒体目录中删除文件，相应的数据库条目也将被删除。默认禁用此项，因为如果媒体目录意外移动或无法访问，数据库中的元数据条目将丢失。
+#
+#prune_missing_media = false
+
+# Tuwunel 将拒绝从中下载远程媒体的服务器名称的正则表达式模式向量列表。
+#
+# 示例：["badserver\.tld$", "badphrase", "19dollarfortnitecards"]
+#
+#prevent_media_downloads_from = []
+
+# 我们将阻止传入和传出联合以及客户端房间加入/远程用户邀请的禁止服务器名称的正则表达式模式列表。
+#
+# 此检查应用于房间 ID、房间别名、发送者服务器名称、发送者用户服务器名称、传入联合 X-Matrix 源和传出联合处理程序。
+#
+# 基本上是“全局” ACL。
+#
+# 示例：["badserver\.tld$", "badphrase", "19dollarfortnitecards"]
+#
+#forbidden_remote_server_names = []
+
+# 我们将阻止所有传出联合房间目录请求的禁止服务器名称的正则表达式模式列表。有助于防止我们的用户进入不良服务器或空间。
+#
+# 示例：["badserver\.tld$", "badphrase", "19dollarfortnitecards"]
+#
+#forbidden_remote_room_directory_server_names = []
+
+# 您不希望 Tuwunel 向其发送传出请求的 IPv4 和 IPv6 CIDR 范围/子网的向量列表（需加引号）。为了安全起见，默认为 RFC1918、不可路由、回环、多播和测试网地址。
+#
+# 请注意，这*不是*保证。您应使用具有区域的防火墙，因为在应用程序层执行此操作可能存在绕过。
+#
+# 目前，此项不考虑像 Synapse 那样的代理使用。
+#
+# 要禁用，请将其设置为空向量（`[]`）。
+#
+# 默认为：
+# ["127.0.0.0/8", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10", "192.0.0.0/24", "169.254.0.0/16", "192.88.99.0/24", "198.18.0.0/15", "192.0.2.0/24", "198.51.100.0/24", "203.0.113.0/24", "224.0.0.0/4", "::1/128", "fe80::/10", "fc00::/7", "2001:db8::/32", "ff00::/8", "fec0::/10"]
+#
+#ip_range_denylist =
+
+# URL 预览请求绑定的可选 IP 地址或网络接口名称。如果未设置，则不会绑定到特定地址或接口。
+#
+# 仅在 Linux、Android 和 Fuchsia 平台上支持接口名称；其他平台可指定 IP 地址。要列出系统上的接口，请使用命令 `ip link show`。
+#
+# 示例：`"eth0"` 或 `"1.2.3.4"`
+#
+#url_preview_bound_interface =
+
+# 允许发送 URL 预览请求的域名向量列表。
+#
+# 这是*包含*匹配，而不是显式匹配。设置 "google.com" 将匹配 "https://google.com" 和 "http://mymaliciousdomainexamplegoogle.com"。将此设置为 "*" 将允许所有 URL 预览。请注意，这会为您的服务器带来显著的攻击面，您需了解相关风险。
+#
+#url_preview_domain_contains_allowlist = []
+
+# 允许发送 URL 预览请求的显式域名向量列表。
+#
+# 这是*显式*匹配，而不是包含匹配。设置 "google.com" 将匹配 "https://google.com"、"http://google.com"，但不匹配 "https://mymaliciousdomainexamplegoogle.com"。将此设置为 "*" 将允许所有 URL 预览。请注意，这会为您的服务器带来显著的攻击面，您需了解相关风险。
+#
+#url_preview_domain_explicit_allowlist = []
+
+# 不允许发送 URL 预览请求的显式域名向量列表。
+#
+# 这是*显式*匹配，而不是包含匹配。设置 "google.com" 将匹配 "https://google.com"、"http://google.com"，但不匹配 "https://mymaliciousdomainexamplegoogle.com"。首先检查拒绝列表，然后检查允许列表。将其设置为 "*" 无效。
+#
+#url_preview_domain_explicit_denylist = []
+
+# 允许发送 URL 预览请求的 URL 向量列表。
+#
+# 请注意，这是*包含*匹配，而不是显式匹配。设置 "google.com" 将匹配 "https://google.com/"、"https://google.com/url?q=https://mymaliciousdomainexample.com" 和 "https://mymaliciousdomainexample.com/hi/google.com"。将此设置为 "*" 将允许所有 URL 预览。请注意，这会为您的服务器带来显著的攻击面，您需了解相关风险。
+#
+#url_preview_url_contains_allowlist = []
+
+# 抓取时 URL 预览正文的最大字节数。默认为 256KB（字节）。
+#
+#url_preview_max_spider_size = 256000
+
+# 决定是否对根域名运行域名允许列表检查（包含和显式）的选项。不适用于 URL 包含允许列表。默认为 false。
+#
+# 示例用例：如果启用此项且您在显式和/或包含域名允许列表中允许 "wikipedia.org"，它将允许 "wikipedia.org" 下的所有子域名，如 "en.m.wikipedia.org"，因为根域名被检查并匹配。如果域名包含允许列表对您来说仍太宽泛，但您仍希望允许根域名下的所有子域名，则此项很有用。
+#
+#url_preview_check_root_domain = false
+
+# 禁止的房间别名和房间 ID 的正则表达式模式字符串列表。
+#
+# 可以使用正则表达式或通过仅指定单词进行显式包含匹配（参见示例）。
+#
+# 在创建房间别名、自定义房间 ID（如果使用）以及启动时检查，如果数据库中的任何房间别名具有禁止的房间别名/ID，将发出警告。
+#
+# 示例：["19dollarfortnitecards", "b[4a]droom", "badphrase"]
+#
+#forbidden_alias_names = []
+
+# 禁止的用户名模式/字符串列表。
+#
+# 可以使用正则表达式或通过仅指定单词进行显式包含匹配（参见示例）。
+#
+# 在用户名可用性检查、注册和启动时检查，如果数据库中的任何本地用户具有禁止的用户名，将发出警告。
+#
+# 示例：["administrator", "b[a4]dusernam[3e]", "badphrase"]
+#
+#forbidden_usernames = []
+
+# 在启动时立即重试失败和未完成的消息到远程服务器。这称为突发。如果禁用此项，所述消息可能直到为该服务器排队更多消息时才会被传递。除非服务器资源极其有限或部署规模巨大，否则不要更改此选项。除非您确切知道自己在做什么，否则不要禁用此项。
+#
+#startup_netburst = true
+
+# 消息将被丢弃且不重试。必须启用 `startup_netburst` 选项，此值才会生效。除非您确切知道自己在做什么，否则不要更改此值。将其设置为 -1 将重新尝试每条消息而不修剪队列；这可能会消耗大量磁盘。将其设置为 0 将丢弃所有消息而不尝试重新传递。
+#
+#startup_netburst_keep = 50
+
+# 阻止非管理员本地用户发送房间邀请（本地和远程），并阻止非管理员用户接收远程房间邀请。
+#
+# 管理员始终允许发送和接收所有房间邀请。
+#
+#block_non_admin_invites = false
+
+# 允许管理员在非“#admins”（管理员房间）的房间中通过以 "\!admin" 或 "\\!admin" 为前缀的消息后跟常规 Tuwunel 管理员命令来输入命令。回复将公开显示在房间中，来自发送者。
+#
+# 示例：\\!admin debug ping puppygock.gay
+#
+#admin_escape_commands = true
+
+# 在启动时自动激活 Tuwunel 管理员房间控制台/CLI。此选项也可以通过 `--console` Tuwunel 参数启用。
+#
+#admin_console_automatic = false
+
+# 在启动时执行的管理员命令列表。
+#
+# 此选项也可以通过 `--execute` Tuwunel 参数配置，可以接受标准 shell 命令和环境变量。
+#
+# 例如：`./tuwunel --execute "server admin-notice tuwunel has started up at $(date)"`
+#
+# 示例：admin_execute = ["debug ping puppygock.gay", "debug echo hi"]`
+#
+#admin_execute = []
+
+# 忽略启动命令中的错误。
+#
+# 如果为 false，Tuwunel 将在管理员执行命令（`--execute` / `admin_execute`）失败时报错并无法启动。
+#
+#admin_execute_errors_ignore = false
+
+# 在接收到 SIGUSR2 时执行的管理员命令列表。
+#
+# 与 admin_execute 类似，但这些命令在服务器接收到 SIGUSR2 时在支持的平台上执行。
+#
+#admin_signal_execute = []
+
+# 控制管理员命令日志捕获（运行管理员命令生成的日志）的最大日志级别。在发布构建中默认为 "info"，在调试构建中默认为 "debug"。
+#
+#admin_log_capture = "info"
+
+# 应用于管理员房间的默认房间标签。
+#
+# 在某些客户端（如 Element）上，房间标签 "m.server_notice" 是一个固定在房间列表底部的特殊房间。Tuwunel 管理员房间可以固定在此处，以便您始终有一个易于访问的管理员房间快捷方式。
+#
+#admin_room_tag = "m.server_notice"
+
+# Sentry.io 崩溃/异常报告、性能监控/指标等。默认不启用。Tuwunel 的默认 Sentry 报告端点域为 `o4509498990067712.ingest.us.sentry.io`。
+#
+#sentry = false
+
+# Sentry 报告 URL，如果需要自定义。
+#
+#sentry_endpoint = ""
+
+# 在 Sentry.io 崩溃报告和指标中报告您的 Tuwunel server_name。
+#
+#sentry_send_server_name = false
+
+# Sentry.io 的性能监控/跟踪采样率。
+#
+# 请注意，过高的值可能会影响性能，可通过设置为 0.0（0%）禁用。此值以百分比表示给 Sentry，用小数表示。默认为 15% 的跟踪（0.15）。
+#
+#sentry_traces_sample_rate = 0.15
+
+# 是否在 Sentry 报告中附加堆栈跟踪。
+#
+#sentry_attach_stacktrace = false
+
+# 将异常发送到 Sentry。默认启用，但必须启用 Sentry。全局 `sentry` 配置选项必须启用才能发送任何数据。
+#
+#sentry_send_panic = true
+
+# 将错误发送到 Sentry。默认启用，但必须启用 Sentry。此选项仅在发布模式下有效；在调试模式下强制为 false。
+#
+#sentry_send_error = true
+
+# 控制 Sentry 发送面包屑和事务等内容的跟踪日志级别。
+#
+#sentry_filter = "info"
+
+# 启用 tokio-console。此选项仅与开发者相关。
+#
+# 更多信息，请参见：
+# https://tuwunel.chat/development.html#debugging-with-tokio-console
+#
+#tokio_console = false
+
+# 此项未记录。请为此项贡献文档。
+#
+#test = false
+
+# 控制是否将账户注册、密码更改、账户停用、房间目录发布等管理员房间通知发送到管理员房间。更新通知和常规管理员命令响应仍将发送。
+#
+#admin_room_notices = true
+
+# 启用数据库池亲和性支持。在支持的系统上，将检测块设备队列拓扑，并优化请求池以适应硬件；db_pool_workers 将自动确定。
+#
+#db_pool_affinity = true
+
+# 设置数据库前端池的 worker 线程数。此数字应反映系统的 IO 能力，例如队列深度或同时请求的飞行数量。默认为 32 或 CPU 核心数的四倍，取较大值。
+#
+# 注意：此值仅在禁用 db_pool_affinity 或系统上未检测到时使用，否则将自动确定。
+#
+#db_pool_workers = 32
+
+# 当启用并检测到 db_pool_affinity 时，任何 worker 组的大小不会超过确定的值。这在线程池方法无法扩展到高端硬件的全部能力时是必要的；使用无限制的检测值可能会降低性能。
+#
+# 该值乘以共享设备队列的核心数，因为组 worker 可以在这些核心中的任何一个上调度。
+#
+#db_pool_workers_limit = 64
+
+# 确定为数据库前端池提供队列的大小。队列大小通过此值乘以池 worker 数确定。当队列满时，进行请求的 tokio 任务将等待直到有可用空间；这有助于流量控制，避免缓冲区膨胀，但如果过低可能会抑制吞吐量。
+#
+#db_pool_queue_mult = 4
+
+# 设置流的初始并发值。此值仅允许覆盖代码中的默认值。默认值为 32，与代码中的默认值相同。请注意，此值本身会被计算的 stream_width_scale 覆盖，除非禁用；此值可作为固定宽度。
+#
+#stream_width_default = 32
+
+# 从特定系统检测的基础值开始缩放流宽度。基础值是从硬件队列大小确定的数据库池 worker 数（例如，SSD 为 32，NVMe 为 64 或 128+）。此浮点值允许通过乘以它（例如 1.5、2.0 等）来上下缩放宽度。最大结果可以是池队列的大小（参见：db_pool_queue_mult），因为更大的值将导致 tokio 任务停滞。也可以将值缩小（例如 0.5）以提高许多用户的响应性，代价是每个用户的吞吐量。
+#
+# 将此值设置为 0.0 将使流宽度固定在 stream_width_default 的值。默认缩放为 1.0，以匹配系统检测的能力。
+#
+#stream_width_scale = 1.0
+
+# 设置初始放大因子。这控制每个池 worker 发出的请求批次大小，成倍增加每个流的吞吐量。此值与特定硬件特性有些抽象，可以显著大于任何线程数或队列大小。这是因为每个数据库查询可能需要多次索引查找，因此批次中的许多数据库查询可能独立进行，同时共享可能缓存或未缓存的索引和数据块。提交大批量查询有助于减少复杂性。最大值为 32768，尽管仍建议使用足够的硬件。
+#
+#stream_amplification = 1024
+
+# 发送者任务 worker 的数量；确定发送者并行性。默认值为 '0'，表示值在内部确定，可能与 tokio worker 线程数或核心数等匹配。通过设置非零值覆盖。
+#
+#sender_workers = 0
+
+# 启用监听套接字；可设置为 false 以禁用监听。此选项仅用于开发者/诊断目的。
+#
+#listening = true
+
+# 在支持的平台上接收到 SIGUSR1 时启用配置重新加载。
+#
+#config_reload_signal = true
+
+[global.tls]
+
+# 有效 TLS 证书文件的路径。
+#
+# 示例："/path/to/my/certificate.crt"
+#
+#certs =
+
+# 有效 TLS 证书私钥的路径。
+#
+# 示例："/path/to/my/certificate.key"
+#
+#key =
+
+# 是否监听并允许 HTTP 和 HTTPS 连接（不安全！）。
+#
+#dual_protocol = false
+
+[global.well_known]
+
+# 客户端 well-known 文件将提供的服务器 URL。此项不应包含端口，应仅为有效的 HTTPS URL。
+#
+# 示例："https://matrix.example.com"
+#
+#client =
+
+# 带有特定端口的服务器基础域名，well-known 文件将提供。此项应包含末尾的端口，且不应为 URL。
+#
+# 示例："matrix.example.com:443"
+#
+#server =
+
+# 此项未记录。请为此项贡献文档。
+#
+#support_page =
+
+# 此项未记录。请为此项贡献文档。
+#
+#support_role =
+
+# 此项未记录。请为此项贡献文档。
+#
+#support_email =
+
+# 此项未记录。请为此项贡献文档。
+#
+#support_mxid =
+
+[global.blurhashing]
+
+# blurhashing x 组件，推荐值为 4，参见 https://blurha.sh/
+#
+#components_x = 4
+
+# blurhashing y 组件，推荐值为 3，参见 https://blurha.sh/
+#
+#components_y = 3
+
+# 服务器将进行 blurhash 的最大原始大小，这是将图像转换为原始数据后的大小，应高于上传限制但不宜过高。值越高，客户端请求 blurhash 的潜在负载越高。默认值为 33.55MB。设置为 0 将禁用 blurhash。
+#
+#blurhash_max_raw_size = 33554432
+
+[global.ldap]
+
+# 是否启用 LDAP 登录。
+#
+# 示例："true"
+#
+#enable = false
+
+# LDAP 服务器的 URI。
+#
+# 示例："ldap://ldap.example.com:389"
+#
+#uri =
+
+# 搜索的根。
+#
+# 示例："ou=users,dc=example,dc=org"
+#
+#base_dn = false
+
+# 如果未启用匿名搜索，则绑定 DN。
+#
+# 您可以使用变量 `{username}`，它将被替换为输入的用户名。在这种情况下，绑定的密码将使用登录时提供的密码，而不是 `bind_password_file` 提供的密码。注意：如果您使用直接绑定而不是 LDAP 搜索，自动授予管理员权限将不起作用。
+#
+# 示例："cn=ldap-reader,dc=example,dc=org" 或 "cn={username},ou=users,dc=example,dc=org"
+#
+#bind_dn = false
+
+# 包含 `bind_dn` 密码的系统文件路径。
+#
+# 服务器必须能够访问该文件，且文件不能为空。
+#
+#bind_password_file = false
+
+# 限制用户搜索的搜索过滤器。
+#
+# 您可以使用变量 `{username}`，它将被替换为输入的用户名，以实现更复杂的过滤。
+#
+# 示例："(&(objectClass=person)(memberOf=matrix))"
+#
+#filter = "(objectClass=*)"
+
+# 用于唯一标识用户的属性。
+#
+# 示例："uid" 或 "cn"
+#
+#uid_attribute = "uid"
+
+# 包含用户邮箱的属性。
+#
+# 示例："mail"
+#
+#mail_attribute = "mail"
+
+# 包含用户专有名称的属性。
+#
+# 示例："givenName" 或 "sn"
+#
+#name_attribute = "givenName"
+
+# 管理员用户搜索的根。
+#
+# 如果为空，则默认为 `base_dn`。
+#
+# 示例："ou=admins,dc=example,dc=org"
+#
+#admin_base_dn = false
+
+# 用于查找 Tuwunel 管理员用户的 LDAP 搜索过滤器。
+#
+# 如果留空，必须为每个用户手动配置管理员状态。
+#
+# 您可以使用变量 `{username}`，它将被替换为输入的用户名，以实现更复杂的过滤。
+#
+# 示例："(objectClass=tuwunelAdmin)" 或 "(uid={username})"
+#
+#admin_filter = false
+
+[global.jwt]
+
+# 启用 JWT 登录。
+#
+#enable = false
+
+# 验证密钥，在 Synapse 配置中也称为“secret”。密钥类型可在“format”中配置，但默认为常见的 HMAC，即明文共享密钥，因此您应保持此值私密。
+#
+#key =
+
+# “key”的格式。仅支持 HMAC、ECDSA 和 B64HMAC。无法将二进制密钥粘贴到此配置中，因此 B64HMAC 是 HMAC 的替代方案，用于正确随机的密钥字符串。
+# - HMAC 是明文共享密钥私钥。
+# - B64HMAC 是 HMAC 的 base64 编码版本。
+# - ECDSA 是 PEM 编码的公钥。
+#
+#format = "HMAC"
+
+# 自动从有效声明创建新用户，否则即使令牌有效，未知用户也将被拒绝访问。
+#
+#register_user = true
+
+# JWT 算法。
+#
+#algorithm = "HS256"
+
+# 可选的受众声明列表。设置时，令牌必须声明此列表中的一个或多个值。
+#
+#audience = []
+
+# 可选的发行者声明列表。设置时，令牌必须声明此列表中的一个或多个值。
+#
+#issuer = []
+
+# 要求令牌中包含过期声明。为了与 Synapse 迁移兼容，默认为 false。
+#
+#require_exp = false
+
+# 要求令牌中包含不早于声明。为了与 Synapse 迁移兼容，默认为 false。
+#
+#require_nbf = false
+
+# 验证令牌的过期时间（如果存在）。是否要求取决于 require_exp，但如果存在，此项确保令牌在时间之后不可用。
+#
+#validate_exp = true
+
+# 验证令牌的不早于时间（如果存在）。是否要求取决于 require_nbf，但如果存在，此项确保令牌在时间之前不可用。
+#
+#validate_nbf = true
+
+# 仅用于诊断/调试，绕过验证。
+#
+#validate_signature = true
+
+[global.appservice.<ID>]
+
+# 应用程序服务的 URL。
+#
+# 可选择设置为 `null`，如果不需要流量。
+#
+#url =
+
+# 应用程序服务用于向家庭服务器认证请求的唯一令牌。
+#
+#as_token =
+
+# 家庭服务器用于向应用程序服务认证请求的唯一令牌。
+#
+#hs_token =
+
+# 与应用程序服务关联的用户的本地部分。
+#
+#sender_localpart =
+
+# 是否对伪装用户的请求进行速率限制。
+#
+# 发送者被排除在外。
+#
+#rate_limited = false
+
+# 应用程序服务提供的外部协议（例如 IRC）。
+#
+#protocols = []
+
+# 应用程序服务是否希望接收临时数据。
+#
+#receive_ephemeral = false
+
+# 应用程序服务是否希望进行设备管理，作为 MSC4190 的一部分。
+#
+#device_management = false
+
+[[global.appservice.<ID>.<users|rooms|aliases>]]
+
+# 应用程序服务是否对此命名空间的事件具有独占访问权。
+#
+#exclusive = false
+
+# 定义此命名空间包含哪些值的正则表达式。
+#
+#regex =
+
