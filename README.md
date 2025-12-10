@@ -1,8 +1,18 @@
 # PractiseCode
 
 油猴脚本制作
+
 2025.1.5
+
 * [移除 YouTube Shorts](https://greasyfork.org/zh-CN/scripts/522057-remove-youtube-shorts)
+
+期间
+
+* [自动滚动](https://github.com/strangeZombies/PractiseCode/blob/main/js/Auto%20Scroll%20to%20Bottom%20with%20Dynamic%20Loading.user.js)
+
+2025.12.10
+
+* [免登陆搜索淘宝taobao](https://github.com/strangeZombies/PractiseCode/blob/main/js/taobao-redirect.user.js)
 
   `results/`需要增加选择器
   
