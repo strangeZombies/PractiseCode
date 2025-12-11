@@ -11,7 +11,8 @@
 
 // @namespace          https://github.com/strangeZombies/PractiseCode
 // @supportURL         https://github.com/strangeZombies/PractiseCode/issues
-
+// @updateURL          https://raw.githubusercontent.com/strangeZombies/PractiseCode/main/js/taobao-redirect.user.js
+// @downloadURL        https://raw.githubusercontent.com/strangeZombies/PractiseCode/main/js/taobao-redirect.user.js
 
 // @author             strangeZombies@github.com
 // @version            2025.12.10.0
