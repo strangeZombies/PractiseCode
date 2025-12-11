@@ -10,9 +10,8 @@
 // @description:zh-TW  未登入訪問淘寶搜尋頁時自動導向 uland.taobao.com，並保留搜尋 keyword。
 
 // @namespace          https://github.com/strangeZombies/PractiseCode
-// @supportURL         https://github.com/strangeZombies/PractiseCode//issues
-// @updateURL          https://github.com/strangeZombies/PractiseCode/raw/refs/heads/main/js/taobao-redirect.user.js
-// @downloadURL        https://github.com/strangeZombies/PractiseCode/raw/refs/heads/main/js/taobao-redirect.user.js
+// @supportURL         https://github.com/strangeZombies/PractiseCode/issues
+
 
 // @author             strangeZombies@github.com
 // @version            2025.12.10.0
