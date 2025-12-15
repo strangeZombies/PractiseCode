@@ -1,24 +1,24 @@
 // ==UserScript==
-// @name         Auto Scroll with Dynamic Loading
-// @name:zh-CN   自动滚动与动态加载
-// @name:en      Auto Scroll with Dynamic Loading
-// @name:es      Desplazamiento Automático con Carga Dinámica
-// @name:ja      自動スクロール（動的読み込み対応）
-// @namespace    https://github.com/strangeZombies/PractiseCode
-// @version      1.7
-// @description  Automatically scrolls up or down with customizable settings for speed, interval, and behavior (smooth, auto, instant, linear). Supports dynamic content loading with configurable timeout at page boundaries, panel positioning (top-left, top-right, bottom-left, bottom-right), and hide/show panel with saved state. Multilingual UI (English, Chinese, Spanish, Japanese) for enhanced usability and SEO. Ideal for web scraping, content browsing, and automation. / 自动向上或向下滚动，支持动态内容加载，带可配置的页面边界超时。可自定义滚动速度、间隔和行为（平滑、自动、立即、线性），面板位置（左上、右上、左下、右下），以及隐藏/显示功能（状态持久保存）。支持多语言界面（英文、中文、西班牙语、日语），提升使用体验和SEO。适合网页抓取、内容浏览和自动化。
+// @name               Auto Scroll with Dynamic Loading
+// @name:zh-CN         自动滚动与动态加载
+// @name:en            Auto Scroll with Dynamic Loading
+// @name:es            Desplazamiento Automático con Carga Dinámica
+// @name:ja            自動スクロール（動的読み込み対応）
+// @namespace          https://github.com/strangeZombies/PractiseCode
+// @version            2025.12.16.0
+// @description        Automatically scrolls up or down with customizable settings for speed, interval, and behavior (smooth, auto, instant, linear). Supports dynamic content loading with configurable timeout at page boundaries, panel positioning (top-left, top-right, bottom-left, bottom-right), and hide/show panel with saved state. Multilingual UI (English, Chinese, Spanish, Japanese) for enhanced usability and SEO. Ideal for web scraping, content browsing, and automation. / 自动向上或向下滚动，支持动态内容加载，带可配置的页面边界超时。可自定义滚动速度、间隔和行为（平滑、自动、立即、线性），面板位置（左上、右上、左下、右下），以及隐藏/显示功能（状态持久保存）。支持多语言界面（英文、中文、西班牙语、日语），提升使用体验和SEO。适合网页抓取、内容浏览和自动化。
 // @description:zh-CN  自动向上或向下滚动，支持动态内容加载，带可配置的页面边界超时。可自定义滚动速度、间隔和行为（平滑、自动、立即、线性），面板位置（左上、右上、左下、右下），以及隐藏/显示功能（状态持久保存）。支持多语言界面（英文、中文、西班牙语、日语），提升使用体验和SEO。适合网页抓取、内容浏览和自动化。
 // @description:en     Automatically scrolls up or down with customizable settings for speed, interval, and behavior (smooth, auto, instant, linear). Supports dynamic content loading with configurable timeout at page boundaries, panel positioning (top-left, top-right, bottom-left, bottom-right), and hide/show panel with saved state. Multilingual UI (English, Chinese, Spanish, Japanese) for enhanced usability and SEO. Ideal for web scraping, content browsing, and automation.
 // @description:es     Desplaza automáticamente hacia arriba o abajo con configuraciones personalizables para velocidad, intervalo y comportamiento (suave, automático, instantáneo, lineal). Soporta carga de contenido dinámico con tiempo de espera configurable en los límites de la página, posicionamiento del panel (arriba-izquierda, arriba-derecha, abajo-izquierda, abajo-derecha) y función de ocultar/mostrar panel con estado guardado. Interfaz multilingüe (inglés, chino, español, japonés) para mejor usabilidad y SEO. Ideal para web scraping, navegación de contenido y automatización.
 // @description:ja     上下に自動スクロールし、動的コンテンツ読み込みをサポート。ページ境界でのタイムアウト設定、スクロール速度、間隔、動作（スムーズ、自動、即時、リニア）のカスタマイズが可能。パネル位置（左上、右上、左下、右下）、パネルの表示/非表示機能（状態保存付き）を提供。多言語UI（英語、中国語、スペイン語、日本語）で使いやすさとSEOを向上。ウェブスクレイピング、コンテンツ閲覧、自動化に最適。
-// @author       strangezombies
-// @match        *://*/*
-// @grant        GM_setValue
-// @grant        GM_getValue
-// @grant        GM_addStyle
-// @license      MIT
-// @icon         https://img.icons8.com/ios-filled/50/scroll.png
-// @keyword      auto scroll, infinite scroll, dynamic loading, web scraping, automation, 自动滚动, 无限滚动, 动态加载, 网页抓取, 自动化, desplazamiento automático, carga dinámica, raspado web, automatización, 自動スクロール, 無限スクロール, 動的読み込み, ウェブスクレイピング, 自動化
+// @author             strangezombies
+// @match              *://*/*
+// @grant              GM_setValue
+// @grant              GM_getValue
+// @grant              GM_addStyle
+// @license            MIT
+// @downloadURL        https://update.greasyfork.org/scripts/533375/Auto%20Scroll%20with%20Dynamic%20Loading.user.js
+// @updateURL          https://update.greasyfork.org/scripts/533375/Auto%20Scroll%20with%20Dynamic%20Loading.meta.js
 // ==/UserScript==
 
 (function() {
